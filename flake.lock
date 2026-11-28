@@ -2,11 +2,11 @@
   "nodes": {
     "agent-private": {
       "locked": {
-        "lastModified": 1794775753,
-        "narHash": "sha256-xhxBLcMRpYTV8vP/D2PZfe7NF3YiwtaoZs+27cVQz8A=",
+        "lastModified": 1795882073,
+        "narHash": "sha256-JdxUO4lY8TcMkKpqjcOoFFmikJaTpHWBoxy1AovJR68=",
         "ref": "refs/heads/main",
-        "rev": "33e94d3cb87e9e0fc42282de27455753bb35fdd2",
-        "revCount": 3,
+        "rev": "a57315d7fdfbf174e028b3581f6f83db700b3982",
+        "revCount": 4,
         "type": "git",
         "url": "https://github.com/phinze/agent-private.git"
       },
@@ -806,11 +806,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795637553,
-        "narHash": "sha256-vAh4n5ODyLeV1ho81GW2sDtLPSXLzKM8pnIIQWTJ+EU=",
+        "lastModified": 1795882073,
+        "narHash": "sha256-CWm/ZkkullI130HeGOEq6imGHs7QRlv8YIFPfTPhOoo=",
         "owner": "phinze",
         "repo": "recto",
-        "rev": "da60995f08b4fd49e353656fdc021cb2141b65cf",
+        "rev": "611caadb6d7a9812ad63545d5483b24f32a02b2f",
         "type": "github"
       },
       "original": {
@@ -846,11 +846,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795822597,
-        "narHash": "sha256-OyjAvHsUIWGbyYl/xtluD95hJUT4mH3Wrij2jcBWt9s=",
+        "lastModified": 1795882073,
+        "narHash": "sha256-uQPKOhx3YYRMCOvscV3Sb8H5fd/z2b1iSaotstQSTXs=",
         "owner": "phinze",
         "repo": "rig",
-        "rev": "e10ef6c1d87d67eefd7afc590b5d08a0f7f1f519",
+        "rev": "c3241c999c05a44933968e6582a66cf09700c655",
         "type": "github"
       },
       "original": {
