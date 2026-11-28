@@ -521,11 +521,11 @@
     },
     "nix-private": {
       "locked": {
-        "lastModified": 1787345685,
-        "narHash": "sha256-uEbnUutjwQ+kq3h69c3LePxqp9DyBABaUX8rQsrCMwk=",
+        "lastModified": 1795882320,
+        "narHash": "sha256-gsX1O3COe0QbWmpmWE3ImyVhPPg0m4bMkHpm9pIDwbg=",
         "ref": "refs/heads/main",
-        "rev": "786ab6febffc97c3f98f5de5ec1bcbcca822758e",
-        "revCount": 3,
+        "rev": "707e3af664d8c9d7d769356ef78e65345e0ce113",
+        "revCount": 4,
         "type": "git",
         "url": "https://github.com/phinze/nix-private.git"
       },
