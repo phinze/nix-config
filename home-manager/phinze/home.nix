@@ -35,6 +35,7 @@ in
     inputs.sophon.homeManagerModules.default
     # Stable profile-based paths for agent hook commands
     ./modules/agent-hook-paths.nix
+    ./modules/launchd-launchers.nix
     # Claude Code configuration (package + statusline)
     ./claude-code.nix
     # Antigravity CLI configuration (wrapped package + statusline + plugins)
