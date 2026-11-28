@@ -206,7 +206,6 @@ in
     "balenaetcher"
     "bambu-studio"
     "blackhole-2ch"
-    "chatgpt"
     "claude"
     "cleanshot"
     "discord"
@@ -227,7 +226,6 @@ in
     "meetingbar"
     "mirendev/tap/miren" # Miren deploy CLI, via the tap declared above
     "obs"
-    "obsidian"
     "orcaslicer"
     "petal"
     "raycast"
@@ -237,10 +235,7 @@ in
     "slack"
     "steam"
     "tailscale-app"
-    "teamviewer"
     "tuple"
-    "windows-app"
-    "zed"
     "zen"
     "zoom"
   ];
