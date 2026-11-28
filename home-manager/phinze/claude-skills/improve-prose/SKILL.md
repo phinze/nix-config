@@ -1,6 +1,6 @@
 ---
 name: improve-prose
-description: Draft or revise prose for simplicity, readability, and understanding while preserving its meaning and voice. Use when the main task is to write, rewrite, tighten, simplify, polish, humanize, or review prose; defer to format-specific skills when they prescribe their own writing workflow.
+description: Revise prose through Gemini 4 Carbon for simplicity, readability, and understanding while preserving its meaning and voice. Use only when Paul explicitly asks for it, e.g. "run it through Carbon", "Carbon pass", "improve this prose", or /improve-prose.
 ---
 
 # Improve prose

@@ -2,10 +2,10 @@
 
 ## When to use it
 
-Send Carbon the first draft of prose meant for human readers: PR and issue
-bodies, code comments, docs, plans, and research notes. Send the first draft
-rather than a polished one, because a careful draft gains little from a second
-pass and Carbon tends to reshuffle it.
+Run Carbon when Paul asks for it, on prose meant for human readers: PR and
+issue bodies, code comments, docs, plans, and research notes. Send the first
+draft rather than a polished one, because a careful draft gains little from a
+second pass and Carbon tends to reshuffle it.
 
 Skip Carbon if you are a Gemini model yourself. Also skip it for chat replies,
 text of a sentence or two, text Paul wrote or has already revised, and quoted or
