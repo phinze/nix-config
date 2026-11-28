@@ -64,13 +64,6 @@ let
 
   codexThreadTitle = import ./codex-thread-title.nix { inherit pkgs; };
 
-  # Codex intentionally follows Claude Code's hook payload contract. Keep the
-  # Sophon command provider-specific so it can grow adapter behavior without
-  # guessing which harness emitted an otherwise identical event.
-  sophonHook = {
-    type = "command";
-    command = "${config.phinze.agentHooks.sophonCommand} --provider codex";
-  };
   threadTitleHook = {
     type = "command";
     command = "${config.home.profileDirectory}/bin/codex-thread-title";
@@ -84,31 +77,14 @@ let
   };
   codexHooksFile = pkgs.writeText "codex-hooks.json" (
     builtins.toJSON {
-      hooks = builtins.listToAttrs (
-        map
-          (event: {
-            name = event;
-            value = [
-              {
-                hooks = [
-                  sophonHook
-                ]
-                ++ lib.optional (builtins.elem event [
-                  "SessionStart"
-                  "Stop"
-                ]) threadTitleHook
-                ++ lib.optional (event == "SessionStart" && config.phinze.rex.enable) rexHook;
-              }
-            ];
-          })
-          [
-            "SessionStart"
-            "PermissionRequest"
-            "PreToolUse"
-            "PostToolUse"
-            "Stop"
-          ]
-      );
+      hooks = {
+        SessionStart = [
+          {
+            hooks = [ threadTitleHook ] ++ lib.optional config.phinze.rex.enable rexHook;
+          }
+        ];
+        Stop = [ { hooks = [ threadTitleHook ]; } ];
+      };
     }
   );
 

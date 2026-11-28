@@ -890,7 +890,6 @@
         "recto": "recto",
         "rex": "rex",
         "rig": "rig",
-        "sophon": "sophon",
         "systems": "systems_4",
         "understudy": "understudy",
         "zen-browser": "zen-browser"
@@ -910,29 +909,6 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
-        "type": "github"
-      }
-    },
-    "sophon": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791921509,
-        "narHash": "sha256-OOdC7RMbpARh4yssPjqmxcEC0QLLHAz5NhpKkveRzjk=",
-        "owner": "phinze",
-        "repo": "sophon",
-        "rev": "60119aeb904e30c0af46ba4335cd809ab69658f4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "phinze",
-        "repo": "sophon",
         "type": "github"
       }
     },

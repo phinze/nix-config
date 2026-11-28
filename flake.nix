@@ -56,10 +56,6 @@
     double-agent.inputs.nixpkgs.follows = "nixpkgs-unstable";
     double-agent.inputs.flake-utils.follows = "flake-utils";
 
-    sophon.url = "github:phinze/sophon";
-    sophon.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    sophon.inputs.flake-utils.follows = "flake-utils";
-
     understudy.url = "github:phinze/understudy";
 
     belowdeck.url = "github:phinze/belowdeck";

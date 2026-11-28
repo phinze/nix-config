@@ -248,12 +248,6 @@ in
       # block, marketplace registry, or installed_plugins.json needed anymore.
       hooks =
         let
-          # Wire sophon into every known Claude Code hook event.
-          # Unhandled events are logged by the hook command and ignored.
-          sophonHook = {
-            type = "command";
-            command = config.phinze.agentHooks.sophonCommand;
-          };
           # Tells a session started inside Rex which session and pane it's
           # in (see rex.nix); prints nothing outside Rex. Session naming is
           # off: rig names its sessions after the rig id and addresses them by
@@ -285,38 +279,13 @@ in
             timeout = 5;
           };
         in
-        builtins.listToAttrs (
-          map
-            (event: {
-              name = event;
-              value = [
-                {
-                  hooks = [
-                    sophonHook
-                  ]
-                  ++ lib.optional (event == "SessionStart" && config.phinze.rex.enable) rexHook;
-                }
-              ]
-              ++ lib.optional (event == "PreToolUse" && pkgs.stdenv.hostPlatform.isLinux) {
-                matcher = "Bash";
-                hooks = [ intentHook ];
-              };
-            })
-            [
-              "SessionStart"
-              "Notification"
-              "Stop"
-              "SessionEnd"
-              "UserPromptSubmit"
-              "PreToolUse"
-              "PostToolUse"
-              "PostToolUseFailure"
-              "PermissionRequest"
-              "SubagentStart"
-              "SubagentStop"
-              "PreCompact"
-            ]
-        );
+        lib.filterAttrs (_: entries: entries != [ ]) {
+          SessionStart = lib.optional config.phinze.rex.enable { hooks = [ rexHook ]; };
+          PreToolUse = lib.optional pkgs.stdenv.hostPlatform.isLinux {
+            matcher = "Bash";
+            hooks = [ intentHook ];
+          };
+        };
     };
     force = true;
   };

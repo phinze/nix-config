@@ -31,10 +31,6 @@ in
     inputs.bankshot.homeManagerModules.default
     # Double-agent for resilient SSH agent proxy
     inputs.double-agent.homeManagerModules.default
-    # Sophon for Claude Code notification + response relay
-    inputs.sophon.homeManagerModules.default
-    # Stable profile-based paths for agent hook commands
-    ./modules/agent-hook-paths.nix
     ./modules/launchd-launchers.nix
     # Claude Code configuration (package + statusline)
     ./claude-code.nix
@@ -1206,14 +1202,6 @@ in
       autoStart = true;
       logLevel = "info";
     };
-  };
-
-  services.sophon = {
-    enable = true;
-    nodeName = osConfig.networking.hostName;
-    daemonUrl = "https://sophon.inze.ph";
-    agent.enable = true;
-    agent.advertiseUrl = "http://${osConfig.networking.hostName}.swallow-galaxy.ts.net:2588";
   };
 
   services.double-agent = {

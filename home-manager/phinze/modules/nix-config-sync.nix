@@ -25,7 +25,6 @@ let
     "recto"
     "bankshot"
     "double-agent"
-    "sophon"
     "understudy"
     "belowdeck"
     "nixvim-config"

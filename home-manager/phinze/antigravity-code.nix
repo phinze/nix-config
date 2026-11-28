@@ -189,31 +189,6 @@ let
         };
       };
     };
-    "plugins/sophon/plugin.json" = {
-      name = "sophon";
-    };
-    "plugins/sophon/hooks.json" = {
-      sophon = {
-        PreInvocation = [
-          {
-            type = "command";
-            command = "${config.phinze.agentHooks.sophonCommand} --provider antigravity --event PreInvocation";
-          }
-        ];
-        PostInvocation = [
-          {
-            type = "command";
-            command = "${config.phinze.agentHooks.sophonCommand} --provider antigravity --event PostInvocation";
-          }
-        ];
-        Stop = [
-          {
-            type = "command";
-            command = "${config.phinze.agentHooks.sophonCommand} --provider antigravity --event Stop";
-          }
-        ];
-      };
-    };
   };
 
   mkMutableJson =
