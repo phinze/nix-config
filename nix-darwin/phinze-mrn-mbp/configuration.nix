@@ -10,6 +10,7 @@
     ../common.nix
     inputs.understudy.darwinModules.default
     inputs.belowdeck.darwinModules.default
+    ../../modules/darwin/pim-imsgd.nix
   ];
 
   # macOS keeps three separate names and nix-darwin maps one option to each:

@@ -63,6 +63,8 @@ in
     ./modules/claude-mem-sampler.nix
     # rig serve on foxtrotbase, and the Mac radar's surface pointing at it
     ./modules/rig-surfaces.nix
+    # The Mac's iMessage reader: a launchd broker holding Full Disk Access
+    ./modules/pim-imsgd.nix
     # Hourly memex commit+push (gated by nodeConfig.isMemexHost)
     ./modules/memex-autocommit.nix
     # Hourly main reconciliation + input bumps (gated by nodeConfig.isNixConfigSyncHost)
