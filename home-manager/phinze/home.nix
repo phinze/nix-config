@@ -1191,6 +1191,11 @@ in
         };
       };
 
+    # The menubar on the Mac lists recent 1Password reads and agent signs
+    # that came in from remote callers, with a dot for what's new, so a
+    # missed toast isn't a missed request.
+    menu.enable = pkgs.stdenv.hostPlatform.isDarwin;
+
     # On macOS this is the launchd agent for the daemon. On Linux the monitor
     # runs as a system service instead (services.bankshot.monitor in the
     # NixOS baseline), so home-manager should not stand up a second,
