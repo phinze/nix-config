@@ -42,6 +42,12 @@ let
 in
 lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin && (nodeConfig.isNixConfigDeployHost or false)) {
   home.packages = [ sync ];
+  # Bankshot's menubar shows a standing offer with an Install button that runs
+  # the same `install` front door as the notification and the terminal.
+  programs.bankshot.menu.configSync = {
+    inherit stateDir;
+    command = "${sync}/bin/nix-config-sync";
+  };
   home.activation.nixConfigSyncSetup =
     lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ]
       ''
