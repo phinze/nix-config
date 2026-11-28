@@ -10,3 +10,7 @@ nobody has imagined yet. Write the rule, not the story that taught it.
 - Examples earn their place when they show a reusable shape (a command,
   a message template, a before/after), not when they record what
   happened once.
+- State when to act, not when to skip. Every "don't do X" is another
+  clause an agent has to read and weigh every time, and they pile up
+  across edits. If a skill should only run when asked, describe what
+  asking looks like instead of listing every case to ignore.
