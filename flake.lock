@@ -758,11 +758,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795883015,
-        "narHash": "sha256-DCXiDApXvTMPX+e4Nyvvvfcy4Lq1Gi+4YLPwrhWzFV8=",
+        "lastModified": 1795884192,
+        "narHash": "sha256-g1NiNuG9ntAo5/FLc4Tf64NdZh0/SI4NxVpZoU+5sDY=",
         "ref": "refs/heads/main",
-        "rev": "c88d9c56c82475a5bd1b455af865961e166e9617",
-        "revCount": 146,
+        "rev": "f7b37e386e393ca68f420617ebb1256e2f5a4c84",
+        "revCount": 147,
         "type": "git",
         "url": "https://github.com/phinze/pim-stuff.git"
       },
