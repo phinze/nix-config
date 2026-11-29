@@ -53,13 +53,15 @@
   # Claim xterm-rex outright rather than via Rex's ssh guard. An agent rather
   # than launchd.user.envVariables, which only setenvs during activation and
   # so is gone after a reboot.
+  # The named launcher makes Login Items show "rex-term", not "launchctl".
+  phinze.launchers.rex-term.args = [
+    "/bin/launchctl"
+    "setenv"
+    "REX_TERM"
+    "xterm-rex"
+  ];
   launchd.user.agents.rex-term.serviceConfig = {
-    ProgramArguments = [
-      "/bin/launchctl"
-      "setenv"
-      "REX_TERM"
-      "xterm-rex"
-    ];
+    ProgramArguments = [ config.phinze.launchers.rex-term.path ];
     RunAtLoad = true;
   };
 

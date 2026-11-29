@@ -16,6 +16,7 @@ in
   imports = [
     ../modules/darwin/colima.nix
     ../modules/darwin/ca-distrust.nix
+    ../modules/darwin/launchd-launchers.nix
   ];
   environment.systemPackages = [
     pkgs.mosh
@@ -131,16 +132,19 @@ in
   system.keyboard.remapCapsLockToControl = true;
 
   # Raise file descriptor limit; default 256 is too low for nvim + many LSPs.
+  # Started through a named launcher so Login Items shows "limit-maxfiles",
+  # not "launchctl".
+  phinze.launchers.limit-maxfiles.args = [
+    "/bin/launchctl"
+    "limit"
+    "maxfiles"
+    "524288"
+    "524288"
+  ];
   launchd.daemons.limit-maxfiles = {
     serviceConfig = {
       Label = "limit.maxfiles";
-      ProgramArguments = [
-        "launchctl"
-        "limit"
-        "maxfiles"
-        "524288"
-        "524288"
-      ];
+      ProgramArguments = [ config.phinze.launchers.limit-maxfiles.path ];
       RunAtLoad = true;
       ServiceIPC = false;
     };
