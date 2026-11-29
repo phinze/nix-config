@@ -846,11 +846,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795929976,
-        "narHash": "sha256-qKPUpTc29RXHgP6OOHiqpzk9xdoIOSv40lt9B+My5jY=",
+        "lastModified": 1795930076,
+        "narHash": "sha256-3rGvVuF8s0U86b4VLUaZ/prP93vKB/6PUFeT9qNdTDY=",
         "owner": "phinze",
         "repo": "rig",
-        "rev": "c6f33a0e239618286d50c3d7ff387c33d4fa6b79",
+        "rev": "ffe5daf70636c5803022ef30ccbbc473e43e9a4b",
         "type": "github"
       },
       "original": {

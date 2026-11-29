@@ -22,6 +22,9 @@
 
     # Rex login server, reached from the Mac over Tailscale Serve
     ../../modules/nixos/rex.nix
+
+    # The rig web window's https name, svc:rig over Tailscale Serve
+    ../../modules/nixos/rig-window.nix
   ];
 
   # Use the systemd-boot EFI boot loader.

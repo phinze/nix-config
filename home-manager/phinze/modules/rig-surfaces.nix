@@ -86,7 +86,9 @@ lib.mkMerge [
         # Binds this host's tailnet IP, which may not exist yet at login;
         # restarting until it does is simpler than ordering against tailscaled
         # from a user unit.
-        ExecStart = "${lib.getExe pkgs.rig} serve --allow phinze@github --icon ${serverIcon}";
+        # --front is the socket tailscale serve proxies the web window to,
+        # for its https name (modules/nixos/rig-window.nix).
+        ExecStart = "${lib.getExe pkgs.rig} serve --allow phinze@github --front %t/rig/front.sock --icon ${serverIcon}";
         Restart = "always";
         RestartSec = "10s";
         Environment = [
