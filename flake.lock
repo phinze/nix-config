@@ -806,11 +806,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795929975,
-        "narHash": "sha256-nFcJS1IGi98cvtAJ7iMBZN5AziElw0zklD7YItcqk60=",
+        "lastModified": 1795971554,
+        "narHash": "sha256-IB65+2rh4fUT9yGrq3K4mArjUs1QkGv8gEFQSIbUUKA=",
         "owner": "phinze",
         "repo": "recto",
-        "rev": "b70f65d990e6c94adad57604dfd503eb81dead19",
+        "rev": "1ff456bdd315516d08710ed709a4f2d02feb951d",
         "type": "github"
       },
       "original": {
@@ -846,11 +846,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795965702,
-        "narHash": "sha256-39dYKJHZAYbdpmbeXn731Uek/nwhWBqTTUnAc0Z8Nrg=",
+        "lastModified": 1795971547,
+        "narHash": "sha256-QuGlntZJ2+H2S7bQo2HFThOecJTVsjUPrFeWLPk7URE=",
         "owner": "phinze",
         "repo": "rig",
-        "rev": "d9f94248a5b98e35c5f0a01b842726fa59c49c6e",
+        "rev": "e8fcaaa7eb042e7a3566d94edfd4239458e9c909",
         "type": "github"
       },
       "original": {
