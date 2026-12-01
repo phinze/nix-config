@@ -92,11 +92,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796079698,
-        "narHash": "sha256-gGwrpD/xETaoAI0UWRJc/1A2bCZTjyRzi8Xsz+yraNQ=",
+        "lastModified": 1796166098,
+        "narHash": "sha256-WL2Upu9HHkVnq6e86/YIH1+zWAosBvivzmRi405+0j0=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "0822d8feeb06e5311095013cf9f0f92536a336a1",
+        "rev": "a6075a14357d91ef2d518bed3502fa6ce9e0679c",
         "type": "github"
       },
       "original": {
@@ -156,11 +156,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1796162727,
-        "narHash": "sha256-wp3Pr/Squ5ZZCJbnl371a4HdAItXe+xYwpPOPX/MuUg=",
+        "lastModified": 1796164720,
+        "narHash": "sha256-Dz33opkZoXj1BVEbz2jHLdfOtvyJbheRQgSBf3g+Rus=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "ced2fd37d768999db82a2f95fe90ea8c0e8cc34b",
+        "rev": "5b63c100df08a2fc30f728fb908b574416b08499",
         "type": "github"
       },
       "original": {
