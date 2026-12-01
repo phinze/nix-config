@@ -806,11 +806,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795971554,
-        "narHash": "sha256-IB65+2rh4fUT9yGrq3K4mArjUs1QkGv8gEFQSIbUUKA=",
+        "lastModified": 1796071778,
+        "narHash": "sha256-SDoGDIcgxDd5Iw3pP/w0ftLR1YOJPC5+slWhrJ7YGXc=",
         "owner": "phinze",
         "repo": "recto",
-        "rev": "1ff456bdd315516d08710ed709a4f2d02feb951d",
+        "rev": "f07e73158d6a99fb29be5ebfbc157462decfc98b",
         "type": "github"
       },
       "original": {
