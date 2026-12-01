@@ -156,11 +156,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1795647086,
-        "narHash": "sha256-J9pxacOMDz6wEHJHo5d0JhLfR/95hhJwUz1RmHqRvcI=",
+        "lastModified": 1796087816,
+        "narHash": "sha256-2mU+Av0ksSiB/Gb9RC6Lu9dQVgCH8XUupCrab7+B7NI=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+        "rev": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
         "type": "github"
       },
       "original": {
@@ -601,11 +601,11 @@
     },
     "nixpkgs-small": {
       "locked": {
-        "lastModified": 1796045536,
-        "narHash": "sha256-LjJzdIGsktKgdt+sicjhReWSMely5P0zKJkXDVHsRrY=",
+        "lastModified": 1796087346,
+        "narHash": "sha256-+h0ekoar3+6xj4GKOCmwWClg1ey9tumQiqI9/Fjn10c=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "cd05d7df697f3d156a9136ba8dbff32930a90d68",
+        "rev": "f62ba7d230df5258319173ee63cf20f8588b8b26",
         "type": "github"
       },
       "original": {
@@ -997,11 +997,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796085992,
-        "narHash": "sha256-Yai06TeJHe8nBSwm0F4UW32ZktY9BWhKFOxOn+6EZQk=",
+        "lastModified": 1796089689,
+        "narHash": "sha256-CjgOAcoQjyoMzN5zrD1r0mNGvRW2gOu3qFLSCQLdmYw=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "204643278a6873b4ff0cabe29f379b30f44b104c",
+        "rev": "cbd51410b65db69661211cdd336d7021818b7279",
         "type": "github"
       },
       "original": {
