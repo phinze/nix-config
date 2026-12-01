@@ -735,11 +735,11 @@
         "nixvim": "nixvim"
       },
       "locked": {
-        "lastModified": 1793456897,
-        "narHash": "sha256-+dluuckDjnnXt+6SCYFBpaO6bvDEqQ1++6jzoprk8aU=",
+        "lastModified": 1796148915,
+        "narHash": "sha256-vm39T8BTfp7P/HEUvN1YgjxawGHExKFKdzp7qbha63s=",
         "owner": "phinze",
         "repo": "nixvim-config",
-        "rev": "7c4321e6a0f0744e8efe5a056e8ed72b5598f906",
+        "rev": "d4f963ba24d176fd56c7c1af94cf035ae413770c",
         "type": "github"
       },
       "original": {
