@@ -49,6 +49,22 @@ let
     "nixpkgs-small"
   ];
 
+  # The subset of syncInputs that moves nearly every tick without anyone having
+  # touched it on purpose. Bump commit subjects name these last: Bankshot's
+  # update card cuts a subject off at ~45 characters, so the inputs that
+  # reflect Paul's own work go first and these trail where truncation eats
+  # them. Anything not listed here counts as interesting, which is the safe
+  # failure for a newly added input.
+  quietInputs = [
+    "claude-code-nix"
+    "codex-cli-nix"
+    "claude-plugins-official"
+    "claude-plugin-miren-skills"
+    "claude-plugin-miren-team"
+    "claude-plugin-interface-design"
+    "nixpkgs-small"
+  ];
+
   # Inputs that follow their newest *release* rather than a branch. Each tick
   # looks up the latest release and rewrites the version pinned in flake.nix, so
   # you get "latest stable" without riding anyone's main. The pin is read from
@@ -138,6 +154,7 @@ let
       HOST="${host}"
       INPUTS=(${lib.concatStringsSep " " syncInputs})
       RELEASE_INPUTS=(${lib.concatStringsSep " " releaseInputs})
+      QUIET_INPUTS=(${lib.concatStringsSep " " quietInputs})
 
       # How long a build-breaking input stays benched before we spend a build
       # finding out whether upstream fixed it. Short enough that a same-day fix
@@ -509,6 +526,31 @@ let
         fi
       }
 
+      # The bump commit's subject, which names what moved: interesting inputs
+      # first, QUIET_INPUTS last (see quietInputs for why the order matters),
+      # then any skips. Kept and skipped inputs are separated by "--".
+      #   sync: rex, recto, nixpkgs-small; skip atuin
+      bump_subject() { # kept... [-- skipped...]
+        local loud=() quiet=() names=() subject input
+        while [[ $# -gt 0 && "$1" != "--" ]]; do
+          if contains "$1" "''${QUIET_INPUTS[@]}"; then
+            quiet+=("$1")
+          else
+            loud+=("$1")
+          fi
+          shift
+        done
+        if [[ $# -gt 0 ]]; then shift; fi
+        names=(''${loud[@]+"''${loud[@]}"} ''${quiet[@]+"''${quiet[@]}"})
+        printf -v subject '%s, ' ''${names[@]+"''${names[@]}"}
+        subject="sync: ''${subject%, }"
+        if [[ $# -gt 0 ]]; then
+          printf -v input '%s, ' "$@"
+          subject+="; skip ''${input%, }"
+        fi
+        echo "$subject"
+      }
+
       cp flake.lock flake.lock.pre
       cp flake.nix flake.nix.pre
       restore_tree() {
@@ -657,10 +699,8 @@ let
       done
       rm -f flake.lock.pre flake.nix.pre
 
-      count=''${#KEPT[@]}
-      subject="nix-config-sync: bump $count fast-moving input(s)"
+      subject=$(bump_subject "''${KEPT[@]}" -- ''${SKIPPED[@]+"''${SKIPPED[@]}"})
       if [[ ''${#SKIPPED[@]} -gt 0 ]]; then
-        subject+=", skip ''${#SKIPPED[@]}"
         notify_skips "Everything else landed." "''${SKIPPED[@]}"
       else
         notify_clear bump-stalled

@@ -32,7 +32,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 # Lift the function definitions we want to test out of the generated script.
-for fn in find_culprits bump_outcome bench unbench benched release_pin retag; do
+for fn in find_culprits bump_outcome bump_subject contains bench unbench benched release_pin retag; do
   sed -n "/^$fn() {/,/^}/p" "$SCRIPT" >> "$WORK/fns.sh"
 done
 
@@ -187,6 +187,18 @@ check "retag trailing segment" '    atuin.url = "github:atuinsh/atuin/v18.19.0";
   "$(sed -n 1p "$WORK/retagged")"
 check "retag leaves other inputs alone" '    other.url = "https://example.com/v0.16.2/thing.zip";' \
   "$(sed -n 3p "$WORK/retagged")"
+
+# The subject is what Bankshot's update card shows, cut at ~45 characters, so
+# the order is the feature: Paul's own inputs first, the churn last.
+QUIET_INPUTS=(claude-code-nix claude-plugins-official nixpkgs-small)
+check "subject names a lone input"           "sync: rex" "$(bump_subject rex)"
+check "subject puts quiet inputs last, in order" \
+  "sync: rex, recto, nixpkgs-small, claude-code-nix" \
+  "$(bump_subject nixpkgs-small rex claude-code-nix recto)"
+check "subject with only quiet inputs"       "sync: claude-plugins-official" "$(bump_subject claude-plugins-official --)"
+check "subject names skips" \
+  "sync: rig, nixpkgs-small; skip atuin, bankshot" \
+  "$(bump_subject nixpkgs-small rig -- atuin bankshot)"
 
 echo
 if [[ $fails -eq 0 ]]; then echo "all bisect/quarantine checks passed"; else echo "$fails check(s) failed"; exit 1; fi
