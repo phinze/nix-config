@@ -156,11 +156,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1796855953,
-        "narHash": "sha256-mY3PHO8gH18TACH6yDMbSK+W2vrVIIn8wyZB3IKa1V4=",
+        "lastModified": 1796858582,
+        "narHash": "sha256-3aa1rMr2VaBEJh/h4YgF9wqPj4hFOSCRbcCTUvejV5w=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "d25bddab2f7022238fc260e610035b5e2a4b4362",
+        "rev": "4e594c24ccc40b701c7e2966896132f353cb8503",
         "type": "github"
       },
       "original": {
