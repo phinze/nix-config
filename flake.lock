@@ -156,11 +156,11 @@
     "claude-plugins-official": {
       "flake": false,
       "locked": {
-        "lastModified": 1796935057,
-        "narHash": "sha256-NG9s7wyrj0DKeFUpIgCjwMFbCzI62m5sGVaUj0a7DH0=",
+        "lastModified": 1796940142,
+        "narHash": "sha256-r+B5ybnHwhOEx+sL4xrT+G3HE+bb6obxm/aJyBOQjcA=",
         "owner": "anthropics",
         "repo": "claude-plugins-official",
-        "rev": "aaa21dd8e09817a8baf92d7cc6cb93d15a16040f",
+        "rev": "098c6f4793a367cb7b41f77de6f4fb5113488352",
         "type": "github"
       },
       "original": {
@@ -826,10 +826,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796685015,
-        "narHash": "sha256-PfLZ6K96cigrpxNl8zm9z2BY66Ww+g8igcsvqk9F16s=",
+        "lastModified": 1796935506,
+        "narHash": "sha256-M6RANj+VTNUV5P/5BIFDahdx171w+xE950YdiRdEGyg=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.2.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.3.tar.gz"
       },
       "original": {
         "type": "tarball",
