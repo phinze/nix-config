@@ -137,22 +137,6 @@
         "type": "github"
       }
     },
-    "claude-plugin-miren-team": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794837952,
-        "narHash": "sha256-/6oOBsTm3z+X+S+d76/+slIPJ+EHfCY2Esw21L0v2XM=",
-        "ref": "refs/heads/main",
-        "rev": "4a21f75c9a08700efc9b7a7d74176e6b9454444a",
-        "revCount": 28,
-        "type": "git",
-        "url": "https://github.com/mirendev/claude-skills.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/mirendev/claude-skills.git"
-      }
-    },
     "claude-plugins-official": {
       "flake": false,
       "locked": {
@@ -403,22 +387,6 @@
         "url": "https://github.com/mirendev/iso.git"
       }
     },
-    "miren-brand": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1786476215,
-        "narHash": "sha256-zwXOXVIFVHk6AICyvufLP9BYeGxuho6I+bE9LW9t354=",
-        "ref": "refs/heads/main",
-        "rev": "a6f832d682eab5d02012a14970ab650ef7f79530",
-        "revCount": 12,
-        "type": "git",
-        "url": "https://github.com/mirendev/brand.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/mirendev/brand.git"
-      }
-    },
     "miren-cli": {
       "flake": false,
       "locked": {
@@ -430,29 +398,6 @@
       "original": {
         "type": "tarball",
         "url": "https://api.miren.cloud/assets/release/miren/v0.18.0/miren-linux-amd64.zip"
-      }
-    },
-    "multipass": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793321337,
-        "narHash": "sha256-0pU5HPNTz9F54SzHQF8rlCxp50u0rtkyB8yS9NF4xmc=",
-        "ref": "refs/heads/main",
-        "rev": "2cd9681568ed62c7cc3dcfc9bb2e9e5438f72994",
-        "revCount": 71,
-        "type": "git",
-        "url": "https://github.com/mirendev/multipass.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/mirendev/multipass.git"
       }
     },
     "nix-darwin": {
@@ -845,15 +790,12 @@
         "claude-code-nix": "claude-code-nix",
         "claude-plugin-interface-design": "claude-plugin-interface-design",
         "claude-plugin-miren-skills": "claude-plugin-miren-skills",
-        "claude-plugin-miren-team": "claude-plugin-miren-team",
         "claude-plugins-official": "claude-plugins-official",
         "double-agent": "double-agent",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
         "iso": "iso",
-        "miren-brand": "miren-brand",
         "miren-cli": "miren-cli",
-        "multipass": "multipass",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nix-private": "nix-private",

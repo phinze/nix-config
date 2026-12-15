@@ -336,7 +336,6 @@ in
   home.file.".claude/skills/frontend-design".source =
     "${inputs.claude-plugins-official}/plugins/frontend-design";
   home.file.".claude/skills/miren".source = "${inputs.claude-plugin-miren-skills}/plugins/miren";
-  home.file.".claude/skills/miren-team".source = inputs.claude-plugin-miren-team;
 
   # interface-design: craft-first product UI (dashboards, admin panels, settings,
   # data views) — hierarchy, tokens, density, states, motion. Deliberately scoped
@@ -536,15 +535,6 @@ in
       };
     };
   };
-
-  # miren-brand skill: point every session at the pinned brand repo so palette,
-  # type, and logo choices come from the real hex values instead of being
-  # approximated. The skill body is authored in-tree; @BRAND@ is substituted for
-  # the store path so the paths it cites actually resolve on any machine, with no
-  # assumption that a checkout exists under ~/src.
-  home.file.".claude/skills/miren-brand/SKILL.md".text =
-    builtins.replaceStrings [ "@BRAND@" ] [ "${inputs.miren-brand}" ]
-      (builtins.readFile ./claude-skills/miren-brand/SKILL.md);
 
   # Prose skill: make clarity a deliberate editing pass without flattening the
   # conversational voice in the global instructions.

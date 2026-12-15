@@ -282,17 +282,7 @@ in
       osc-copy # Provides pbcopy/xclip/xsel via OSC 52 for clipboard access through SSH/tmux
       miren # Latest Miren release as `miren` and `m`; the Mac gets it from the brew cask
     ]
-    # Packages from private repos. These need an authenticated gh for the
-    # git+https flake inputs to fetch, which BOOTSTRAP.md makes step one on a
-    # fresh machine. There used to be a SKIP_PRIVATE_PACKAGES escape hatch
-    # here for the pre-auth case; it never worked, because `pim` (above) and
-    # three refs in claude-code.nix pull private inputs unconditionally, so
-    # eval died on pim-stuff whether or not the flag was set. Gating those too
-    # would just move the rot — the hatch is a code path that runs once every
-    # few years and is therefore always broken when you reach for it. Auth
-    # first instead; it's one `nix run nixpkgs#gh -- auth login`.
     ++ [
-      inputs.multipass.packages.${pkgs.stdenv.hostPlatform.system}.default # GCP Workload Identity Federation auth CLI
       inputs.iso.packages.${pkgs.stdenv.hostPlatform.system}.default # Isolated Docker environment
     ]
     ++ (nodeConfig.extraPackages or [ ]);

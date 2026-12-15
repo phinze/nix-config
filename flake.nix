@@ -64,8 +64,7 @@
 
     # pim-stuff's go.mod floors at go 1.25.5; follow unstable to stay ahead of
     # stable nixpkgs's Go, matching the rig/recto pattern. It's a private repo,
-    # so use git+https (git credential auth) rather than the github: fetcher,
-    # like the mirendev inputs below.
+    # so use git+https (git credential auth) rather than the github: fetcher.
     pim-stuff.url = "git+https://github.com/phinze/pim-stuff.git";
     pim-stuff.inputs.nixpkgs.follows = "nixpkgs-unstable";
     pim-stuff.inputs.flake-utils.follows = "flake-utils";
@@ -112,23 +111,8 @@
       url = "github:mirendev/miren-skills";
       flake = false;
     };
-    # Private repo, so use git+https (git credential auth) rather than the
-    # github: fetcher, like the other mirendev inputs.
-    claude-plugin-miren-team = {
-      url = "git+https://github.com/mirendev/claude-skills.git";
-      flake = false;
-    };
     claude-plugin-interface-design = {
       url = "github:Dammyjay93/interface-design";
-      flake = false;
-    };
-
-    # Miren brand system (palette, type, logo assets). Private, so git+https
-    # like the other mirendev inputs. Pinned here so the miren-brand skill can
-    # point every session at a copy that's always on disk, rather than assuming
-    # a checkout exists at some path under ~/src.
-    miren-brand = {
-      url = "git+https://github.com/mirendev/brand.git";
       flake = false;
     };
 
@@ -141,10 +125,6 @@
     miren-cli.flake = false;
 
     iso.url = "git+https://github.com/mirendev/iso.git";
-
-    multipass.url = "git+https://github.com/mirendev/multipass.git";
-    multipass.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    multipass.inputs.flake-utils.follows = "flake-utils";
 
     # Rex's official flake for the preview channel: the release binary plus a
     # NixOS module (see modules/nixos/rex.nix). The channel URL serves the

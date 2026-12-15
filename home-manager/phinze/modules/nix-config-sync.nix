@@ -36,12 +36,9 @@ let
     # Claude plugin sources (flake = false)
     "claude-plugins-official"
     "claude-plugin-miren-skills"
-    "claude-plugin-miren-team"
     "claude-plugin-interface-design"
-    # Miren work infra
-    "miren-brand"
+    # Isolated Docker environment
     "iso"
-    "multipass"
     # Rex server, preview channel (needs /etc/nix/netrc; see modules/nixos/rex.nix).
     "rex"
     # Narrow nixpkgs fast lane; see the note above
@@ -58,7 +55,6 @@ let
     "claude-code-nix"
     "claude-plugins-official"
     "claude-plugin-miren-skills"
-    "claude-plugin-miren-team"
     "claude-plugin-interface-design"
     "nixpkgs-small"
   ];
