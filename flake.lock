@@ -169,29 +169,6 @@
         "type": "github"
       }
     },
-    "codex-cli-nix": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797450403,
-        "narHash": "sha256-YNt731U8aV8ON4K8l4DY59sOGSA9PYW+N3igSj7nh7g=",
-        "owner": "sadjow",
-        "repo": "codex-cli-nix",
-        "rev": "3fd1d73c67c8665a9a4b05aa5cf1baaec06924c2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sadjow",
-        "repo": "codex-cli-nix",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1790899423,
@@ -870,7 +847,6 @@
         "claude-plugin-miren-skills": "claude-plugin-miren-skills",
         "claude-plugin-miren-team": "claude-plugin-miren-team",
         "claude-plugins-official": "claude-plugins-official",
-        "codex-cli-nix": "codex-cli-nix",
         "double-agent": "double-agent",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",

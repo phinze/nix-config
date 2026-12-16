@@ -460,7 +460,7 @@ in
     source = ./claude-skills/snap/SKILL.md;
   };
 
-  # second-opinion skill: ask a fresh Claude or Codex session to review a jj/git
+  # second-opinion skill: ask a fresh Claude session to review a jj/git
   # diff with read-only tools, then verify its findings in the host session.
   home.file.".claude/skills/second-opinion".source = ./claude-skills/second-opinion;
 

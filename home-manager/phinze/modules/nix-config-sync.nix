@@ -33,7 +33,6 @@ let
     "zen-browser"
     # AI harnesses
     "claude-code-nix"
-    "codex-cli-nix"
     # Claude plugin sources (flake = false)
     "claude-plugins-official"
     "claude-plugin-miren-skills"
@@ -57,7 +56,6 @@ let
   # failure for a newly added input.
   quietInputs = [
     "claude-code-nix"
-    "codex-cli-nix"
     "claude-plugins-official"
     "claude-plugin-miren-skills"
     "claude-plugin-miren-team"

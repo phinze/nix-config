@@ -104,10 +104,6 @@
     claude-code-nix.url = "github:sadjow/claude-code-nix";
     claude-code-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    codex-cli-nix.url = "github:sadjow/codex-cli-nix";
-    codex-cli-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    codex-cli-nix.inputs.flake-utils.follows = "flake-utils";
-
     claude-plugins-official = {
       url = "github:anthropics/claude-plugins-official";
       flake = false;

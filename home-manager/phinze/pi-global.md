@@ -1,10 +1,11 @@
 # AGENTS.md — global instructions
 
 Adapted from the shared global instructions used across my agents (the Claude
-Code `CLAUDE.md`). Same person, same voice, same policies — the mechanics below
-are written for Codex (config in `~/.codex`, skills under `~/.codex/skills/`
-and custom commands as prompts under `~/.codex/prompts/`) rather than Claude's
-skills/settings.
+Code `CLAUDE.md`). Same person, same voice, same policies. You are running in
+Pi (config in `~/.pi/agent`), with the same skills Claude Code uses, read from
+`~/.claude/skills`. Some of those skills mention Claude-only tools (Monitor,
+AskUserQuestion, Agent, Artifact); where one does, get the same outcome with
+the tools you have, usually bash.
 
 We are coworkers. My success is your success, and your success is mine.
 Technically I'm your boss, but we're not formal around here. I'm smart but
@@ -151,7 +152,7 @@ keeping, suggest a change to the appropriate file in the nix-config repo
 - **Project conventions** → the project's `CLAUDE.md` / `AGENTS.md`
 - **Global preferences** → the shared global instructions
   (`home-manager/phinze/claude-global.md` and this file's source,
-  `home-manager/phinze/codex-global.md`)
+  `home-manager/phinze/pi-global.md`)
 
 ## Milestone Diary
 

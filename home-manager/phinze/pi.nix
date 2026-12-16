@@ -14,7 +14,7 @@ let
   oauthKeyFile = "${home}/.config/pi/mcp-oauth-key";
 
   # Pi is the agent we run against LithosAI, whose API is plain OpenAI Chat
-  # Completions. Claude Code and Codex can only reach it through a LiteLLM
+  # Completions. Claude Code can only reach it through a LiteLLM
   # translation proxy; Pi speaks the protocol natively, so nothing sits in
   # between. Stable nixpkgs is a dozen releases behind, hence unstable.
   piPackage = pkgs.unstable.pi-coding-agent;
@@ -104,8 +104,8 @@ let
     enableInstallTelemetry = false;
   };
 
-  # pi-mcp-adapter config. Linear is the same remote endpoint Claude Code and
-  # Codex use, authorized once with `/mcp-auth linear` inside Pi. The adapter
+  # pi-mcp-adapter config. Linear is the same remote endpoint Claude Code
+  # uses, authorized once with `/mcp-auth linear` inside Pi. The adapter
   # refuses to store OAuth tokens in plaintext and wants a Secret Service
   # keyring by default, which a headless VM doesn't run, so tokens go to its
   # AES-GCM file store under ~/.pi/agent/mcp-oauth-encrypted/ instead, keyed
@@ -122,31 +122,9 @@ let
   settingsFile = json.generate "pi-settings.json" settings;
   mcpAdapterFile = json.generate "pi-mcp-adapter.json" mcpAdapter;
 
-  # Global instructions. codex-global.md is already the agent-neutral
-  # adaptation of claude-global.md; only its opening paragraph names Codex's
-  # file layout, so swap that paragraph rather than keep a third copy. The
-  # assert catches the day that paragraph is edited and the swap silently
-  # stops matching.
-  codexIntro = ''
-    Adapted from the shared global instructions used across my agents (the Claude
-    Code `CLAUDE.md`). Same person, same voice, same policies — the mechanics below
-    are written for Codex (config in `~/.codex`, skills under `~/.codex/skills/`
-    and custom commands as prompts under `~/.codex/prompts/`) rather than Claude's
-    skills/settings.
-  '';
-  piIntro = ''
-    Adapted from the shared global instructions used across my agents (the Claude
-    Code `CLAUDE.md`). Same person, same voice, same policies. You are running in
-    Pi (config in `~/.pi/agent`), with the same skills Claude Code uses, read from
-    `~/.claude/skills`. Some of those skills mention Claude-only tools (Monitor,
-    AskUserQuestion, Agent, Artifact); where one does, get the same outcome with
-    the tools you have, usually bash.
-  '';
-  codexGlobal = builtins.readFile ./codex-global.md;
-  piGlobal =
-    assert lib.assertMsg (lib.hasInfix codexIntro codexGlobal)
-      "pi.nix: codex-global.md's intro paragraph changed; update codexIntro to match";
-    builtins.replaceStrings [ codexIntro ] [ piIntro ] codexGlobal;
+  # Global instructions: the agent-neutral adaptation of claude-global.md,
+  # with an opening paragraph about Pi's own layout.
+  piGlobal = ./pi-global.md;
 
   # `pi` on PATH is this wrapper. It reads both secrets from files at launch,
   # so nothing sensitive is baked into the store or left in a shell profile.
@@ -171,7 +149,7 @@ in
   home.packages = [ piWrapper ];
 
   home.file = {
-    ".pi/agent/AGENTS.md".text = piGlobal;
+    ".pi/agent/AGENTS.md".source = piGlobal;
     # Read-only input; Pi keeps its own writable model state in
     # models-store.json alongside.
     ".pi/agent/models.json".source = json.generate "pi-models.json" models;

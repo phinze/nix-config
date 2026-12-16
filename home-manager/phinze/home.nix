@@ -34,8 +34,6 @@ in
     ./modules/launchd-launchers.nix
     # Claude Code configuration (package + statusline)
     ./claude-code.nix
-    # Codex CLI configuration (package + config.toml + AGENTS.md + prompts)
-    ./codex.nix
     # Pi coding agent on LithosAI (wrapper + models + Linear MCP adapter)
     ./pi.nix
     # Durable private tasks shared by human and agents
@@ -140,9 +138,6 @@ in
       # Claude Code 2.0 overlay
       inputs.claude-code-nix.overlays.default
 
-      # Codex CLI overlay, tracking OpenAI's native binary faster than nixpkgs
-      inputs.codex-cli-nix.overlays.default
-
       # You can also add overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
 
@@ -179,12 +174,6 @@ in
 
     # Claude Code shorthand (cld, cldr) lives in programs.fish.functions, since
     # both need to notice when they're running inside a rig.
-
-    # Codex CLI shorthand. --dangerously-bypass-approvals-and-sandbox is the
-    # exact analog of claude's --dangerously-skip-permissions: no sandbox, no
-    # approval prompts. Plain `codex` stays sandboxed (see codex.nix).
-    cdx = "codex --dangerously-bypass-approvals-and-sandbox";
-    cdxr = "codex resume --dangerously-bypass-approvals-and-sandbox";
   };
 
   home.sessionVariables = {

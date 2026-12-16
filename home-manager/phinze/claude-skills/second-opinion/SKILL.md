@@ -1,24 +1,27 @@
 ---
 name: second-opinion
-description: Run a read-only code review through another installed agent CLI (Claude or Codex) for jj or git working-copy, branch, or revision diffs. Use when the user asks for a second opinion, independent or external review, a review from another model, a Codex or Claude review, a comparison between models, or /second-opinion.
+description: Run a read-only code review through a fresh agent CLI session (Claude by default) for jj or git working-copy, branch, or revision diffs. Use when the user asks for a second opinion, an independent or external review, a fresh-eyes review, or /second-opinion.
 ---
 
 # Second Opinion
 
-Ask a fresh model from another provider to review a code change. Use the bundled
-runner so diff collection, project context, output shape, and read-only flags stay
-consistent across Claude and Codex hosts.
+Ask a fresh agent session, one that hasn't seen this conversation, to review a
+code change. Use the bundled runner so diff collection, project context, output
+shape, and read-only flags stay consistent.
+
+Claude is the only reviewer installed right now. The runner still knows how to
+drive Codex, so `--reviewer codex` works again if Codex is ever reinstalled.
 
 ## Choose defaults
 
 Infer parameters from the request and avoid questions when these defaults fit:
 
 - Use the working-copy diff, a general review focus, and project context.
-- From Claude, use Codex. From Codex, use Claude.
+- Use the `claude` reviewer.
 - If the user names a reviewer, scope, revision, base, focus, or context choice,
   honor it.
-- If the user asks to compare models or requests both, run Claude and Codex in
-  parallel and synthesize their agreements and disagreements.
+- If the user asks to compare reviewers and more than one is installed, run them
+  in parallel and synthesize their agreements and disagreements.
 - Ask only when a required revision/base is missing or the request is genuinely
   ambiguous. A bare `/second-opinion` should run with the defaults.
 
@@ -35,16 +38,16 @@ Run the reviewer and capture its JSON before presenting it:
 
 ```bash
 "$runner" \
-  --reviewer codex \
+  --reviewer claude \
   --scope working-copy \
   --focus general \
-  > /tmp/second-opinion-codex.json
+  > /tmp/second-opinion-claude.json
 ```
 
 Supported scopes are `working-copy`, `branch`, and `revision`. For a branch
 diff, add `--base <rev>` when the default `trunk()` or remote default branch is
-not right. For one revision, add `--revision <rev>`. Reviewer values are `codex`
-and `claude`. Focus values are `general`, `security`, `performance`,
+not right. For one revision, add `--revision <rev>`. Reviewer values are `claude`
+and `codex`. Focus values are `general`, `security`, `performance`,
 `error-handling`, or free-form text.
 
 Context defaults to `auto`, which points the reviewer at repo-root `AGENTS.md`

@@ -21,10 +21,10 @@
 }:
 let
   # What `rex skill setup` installs, declared here because setup edits
-  # ~/.claude/settings.json and ~/.codex/hooks.json in place, and both are
-  # ours. The stub defers to `rex __internal skill`, so the guide follows
-  # whatever Rex is installed without a rebuild. The SessionStart hooks that
-  # go with it live in claude-code.nix and codex.nix, beside the others.
+  # ~/.claude/settings.json in place, and that file is ours. The stub defers
+  # to `rex __internal skill`, so the guide follows whatever Rex is installed
+  # without a rebuild. The SessionStart hook that goes with it lives in
+  # claude-code.nix, beside the others.
   rexSkill = pkgs.writeText "rex-SKILL.md" ''
     ---
     name: rex
@@ -51,9 +51,8 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf config.phinze.rex.enable {
-      # Pi reads ~/.claude/skills too, so these two cover every agent we run.
+      # Pi reads ~/.claude/skills too, so this covers every agent we run.
       home.file.".claude/skills/rex/SKILL.md".source = rexSkill;
-      home.file.".codex/skills/rex/SKILL.md".source = rexSkill;
     })
 
     (lib.mkIf isDarwin {
