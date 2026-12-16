@@ -7,14 +7,14 @@ description: Run a read-only code review through another installed agent CLI (Cl
 
 Ask a fresh model from another provider to review a code change. Use the bundled
 runner so diff collection, project context, output shape, and read-only flags stay
-consistent across Claude, Codex, and Antigravity hosts.
+consistent across Claude and Codex hosts.
 
 ## Choose defaults
 
 Infer parameters from the request and avoid questions when these defaults fit:
 
 - Use the working-copy diff, a general review focus, and project context.
-- From Claude, use Codex. From Codex, use Claude. From Antigravity, use Codex.
+- From Claude, use Codex. From Codex, use Claude.
 - If the user names a reviewer, scope, revision, base, focus, or context choice,
   honor it.
 - If the user asks to compare models or requests both, run Claude and Codex in

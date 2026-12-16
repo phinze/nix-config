@@ -52,7 +52,7 @@ let
     tools.web_search = true;
 
     # Linear issue tracking over the official remote MCP endpoint. Same server
-    # the Claude Code and Antigravity configs use. First use needs an OAuth
+    # the Claude Code config uses. First use needs an OAuth
     # handshake: `codex mcp login linear`.
     mcp_servers.linear.url = "https://mcp.linear.app/mcp";
 
@@ -88,8 +88,7 @@ let
     }
   );
 
-  # Personal skills, shared verbatim with the Claude Code and Antigravity
-  # installs. A prompt only fires when the human types the slash command, and
+  # Personal skills, shared verbatim with the Claude Code install. A prompt only fires when the human types the slash command, and
   # the model never sees that it exists; a skill carries a description the
   # loader matches on, so Codex can discover and activate one on its own. That
   # distinction is why the PR workflows live here and not in promptCommands.
@@ -156,7 +155,7 @@ in
   # runtime, which a read-only nix-store symlink would break.
   #
   # It is merged rather than overwritten, which is where it parts ways with the
-  # antigravity and karabiner modules. Those files hold preferences; this one
+  # karabiner module. That file holds preferences; this one
   # also holds decisions — the directories you told Codex to trust and the hook
   # hashes you approved. A plain install revoked every one of them on each
   # switch, so the next Codex start asked about the folder and the hooks again,

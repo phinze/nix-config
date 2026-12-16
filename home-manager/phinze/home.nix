@@ -34,8 +34,6 @@ in
     ./modules/launchd-launchers.nix
     # Claude Code configuration (package + statusline)
     ./claude-code.nix
-    # Antigravity CLI configuration (wrapped package + statusline + plugins)
-    ./antigravity-code.nix
     # Codex CLI configuration (package + config.toml + AGENTS.md + prompts)
     ./codex.nix
     # Pi coding agent on LithosAI (wrapper + models + Linear MCP adapter)
@@ -181,10 +179,6 @@ in
 
     # Claude Code shorthand (cld, cldr) lives in programs.fish.functions, since
     # both need to notice when they're running inside a rig.
-
-    # Antigravity CLI shorthand
-    agy = "agy --dangerously-skip-permissions";
-    agyr = "agy --dangerously-skip-permissions --continue";
 
     # Codex CLI shorthand. --dangerously-bypass-approvals-and-sandbox is the
     # exact analog of claude's --dangerously-skip-permissions: no sandbox, no
@@ -839,7 +833,6 @@ in
     signing.signByDefault = true;
     ignores = [
       ".direnv"
-      ".antigravitycli/"
     ];
     includes = [
       {
