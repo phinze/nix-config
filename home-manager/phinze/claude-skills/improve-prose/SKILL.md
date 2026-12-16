@@ -1,6 +1,6 @@
 ---
 name: improve-prose
-description: Revise prose through Gemini 4 Carbon for simplicity, readability, and understanding while preserving its meaning and voice. Use only when Paul explicitly asks for it, e.g. "run it through Carbon", "Carbon pass", "improve this prose", or /improve-prose.
+description: Revise prose for simplicity, readability, and understanding while preserving its meaning and voice. Use only when Paul explicitly asks for it, e.g. "improve this prose", "do a prose pass", or /improve-prose.
 ---
 
 # Improve prose
@@ -13,15 +13,12 @@ This is not a controlled-language compliance check. Do not enforce a restricted
 vocabulary, fixed sentence length, or ban on contractions. Optimize for the
 reader, not an AI-detector score or a generic idea of what sounds human.
 
-## How the work divides
+## How the work goes
 
-You find the point and gather the facts the prose rests on: what changed, what
-was decided, what is still uncertain. You write the first draft. Then Gemini 4
-Carbon revises it, using the rest of this skill as its rubric, because it
-writes noticeably less like a chatbot than Claude does. You check its revision
-and return the result. `references/carbon.md` covers the call, when to skip
-Carbon, and what may be sent to it. When Carbon is skipped, revise the draft
-yourself against the same rubric.
+Find the point and gather the facts the prose rests on: what changed, what was
+decided, what is still uncertain. Write the first draft. Then revise it as a
+separate pass against the rest of this skill, reading it as an editor would
+rather than as its author.
 
 ## Find the point
 
@@ -116,11 +113,6 @@ citation, qualification, and commitment survives, and that the rewrite invents
 none. Check especially for a dropped clause that gives a reason, names a
 tradeoff, or says what would go wrong otherwise. A reviser tends to trim those
 as asides, and they are often the point of the sentence.
-
-When the revision came from Carbon, restore what it lost and fix what it got
-wrong, but otherwise keep its wording, even where you would have phrased it
-differently. Its value is a different writer's ear, and overruling it on taste
-throws that away.
 
 ## Return the result
 
