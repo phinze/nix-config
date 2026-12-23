@@ -41,6 +41,29 @@ let
   '';
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
+  # What rex-pages.lua shows comes from here: pages.py reads a rig's pages and
+  # comments the way its web window does, through a private build of rig with
+  # one file added (zz_window.go) that answers the window's requests on this
+  # host. The rig on PATH is untouched. It's built from an input of its own, so
+  # a change in rig can't fail to build here and hold up rig's own bump.
+  rexPagesRig =
+    inputs.rig-window.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (_: {
+        pname = "rig-window";
+        postPatch = "cp ${./rex-pages/zz_window.go} zz_window.go";
+        # The same source passed rig's tests on its way to main.
+        doCheck = false;
+      });
+  rexPagesData = pkgs.writeShellApplication {
+    name = "rex-pages-data";
+    text = ''
+      export RIG_WINDOW=${rexPagesRig}/bin/rig
+      # rig calls recto, rex and jj, which a Rex plugin's own PATH may not have.
+      export PATH="$PATH:$HOME/.nix-profile/bin:/etc/profiles/per-user/$USER/bin:/run/current-system/sw/bin"
+      exec ${pkgs.python3}/bin/python3 ${./rex-pages/pages.py} "$@"
+    '';
+  };
+
   # Draws a briefing's Mermaid diagrams for rex-pages.lua, with the renderer
   # recto vendors for its web window.
   rexMermaid = pkgs.writeShellApplication {
@@ -565,12 +588,15 @@ in
           end,
         })
 
-        -- A rig's briefing and docs as a block drawn in Lua, no terminal behind
-        -- it. An experiment in living without the web window (rex-pages.lua).
+        -- A rig's web window as a block drawn in Lua, no terminal behind it.
+        -- An experiment in living in Rex instead (rex-pages.lua).
         rex.plugin({
           name = "rig-pages",
           module = "rex-pages",
-          settings = { mermaid = "${rexMermaid}/bin/rex-mermaid" },
+          settings = {
+            data = "${rexPagesData}/bin/rex-pages-data",
+            mermaid = "${rexMermaid}/bin/rex-mermaid",
+          },
         })
         rex.action({
           name = "rig_briefing",
