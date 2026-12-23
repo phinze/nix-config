@@ -40,6 +40,23 @@ let
     `rex whoami --json`, then use `rex --help` and `rex COMMAND --help`.
   '';
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+
+  # Draws a briefing's Mermaid diagrams for rex-pages.lua, with the renderer
+  # recto vendors for its web window.
+  rexMermaid = pkgs.writeShellApplication {
+    name = "rex-mermaid";
+    runtimeInputs = with pkgs; [
+      chromium
+      coreutils
+      gnugrep
+      gnused
+      jq
+    ];
+    text = ''
+      PELE=${inputs.recto}/src/serve/vendor/pele.js
+      ${builtins.readFile ./rex-mermaid.sh}
+    '';
+  };
 in
 {
   options.phinze.rex.enable = lib.mkOption {
@@ -547,7 +564,48 @@ in
             rex.client.queue("session.select", { session_id = ctx.session_id, window_id = win.window_id })
           end,
         })
+
+        -- A rig's briefing and docs as a block drawn in Lua, no terminal behind
+        -- it. An experiment in living without the web window (rex-pages.lua).
+        rex.plugin({
+          name = "rig-pages",
+          module = "rex-pages",
+          settings = { mermaid = "${rexMermaid}/bin/rex-mermaid" },
+        })
+        rex.action({
+          name = "rig_briefing",
+          title = "Rig Briefing",
+          category = "Rig",
+          keywords = "rig briefing pages docs asks recto",
+          run = function(ctx)
+            local view, verr = rex.call("session.view", { session_id = ctx.session_id })
+            if verr ~= nil then error(verr, 0) end
+            -- A rig's session is named for its directory (cos's has a leading space).
+            local rig = view.label:match("^%s*(.-)%s*$")
+            local root = rex.fs.home_dir() .. "/workspaces/" .. rig
+            if rig == "" or not rex.fs.exists(root) then error("no rig named " .. rig, 0) end
+
+            local id
+            for _, w in ipairs(view.windows or {}) do
+              if w.label == "briefing" then id = w.window_id end
+            end
+            if not id then
+              local win, err = rex.call("session.new_window", {
+                session_id = ctx.session_id,
+                window_label = "briefing",
+                layout = rex.layout.block({ flavor = "com.phinze.rig.pages", options = { root = root } }),
+              })
+              if err ~= nil then error(err, 0) end
+              id = win.window_id
+            end
+            rex.client.queue("session.select", { session_id = ctx.session_id, window_id = id })
+          end,
+        })
       '';
+      xdg.configFile."rex/rex-pages.lua" = {
+        source = ./rex-pages.lua;
+        onChange = config.xdg.configFile."rex/init.lua".onChange;
+      };
       # The server reads init.lua once, so a deploy has to tell it to look
       # again. It may be down mid-switch; it reads the file when it starts.
       xdg.configFile."rex/init.lua".onChange = ''
