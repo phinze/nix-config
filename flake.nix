@@ -46,10 +46,6 @@
     rig.url = "github:phinze/rig";
     rig.inputs.nixpkgs.follows = "nixpkgs-unstable";
     rig.inputs.flake-utils.follows = "flake-utils";
-    # The rig behind the Rex block (rex.nix, rexPagesRig). Moves by hand.
-    rig-window.url = "github:phinze/rig/e8fcaaa7eb042e7a3566d94edfd4239458e9c909";
-    rig-window.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    rig-window.inputs.flake-utils.follows = "flake-utils";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 

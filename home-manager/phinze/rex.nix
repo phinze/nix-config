@@ -41,23 +41,12 @@ let
   '';
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
-  # What rex-pages.lua shows comes from here: pages.py reads a rig's pages and
-  # comments the way its web window does, through a private build of rig with
-  # one file added (zz_window.go) that answers the window's requests on this
-  # host. The rig on PATH is untouched. It's built from an input of its own, so
-  # a change in rig can't fail to build here and hold up rig's own bump.
-  rexPagesRig =
-    inputs.rig-window.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-      (_: {
-        pname = "rig-window";
-        postPatch = "cp ${./rex-pages/zz_window.go} zz_window.go";
-        # The same source passed rig's tests on its way to main.
-        doCheck = false;
-      });
+  # What rex-pages.lua shows comes from here: pages.py asks rig for a rig's
+  # pages and comments the way its web window does (`rig __window`).
   rexPagesData = pkgs.writeShellApplication {
     name = "rex-pages-data";
     text = ''
-      export RIG_WINDOW=${rexPagesRig}/bin/rig
+      export RIG_WINDOW=${inputs.rig.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/rig
       # rig calls recto, rex and jj, which a Rex plugin's own PATH may not have.
       export PATH="$PATH:$HOME/.nix-profile/bin:/etc/profiles/per-user/$USER/bin:/run/current-system/sw/bin"
       exec ${pkgs.python3}/bin/python3 ${./rex-pages/pages.py} "$@"

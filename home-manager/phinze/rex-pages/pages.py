@@ -9,7 +9,7 @@ or {"ok": false, "error": "..."}. A Rex block can't take keys while it waits on 
 command, so this goes to the background at once and the block looks for the file.
 
 Recto renders the page and rig answers for comments, both through $RIG_WINDOW
-(zz_window.go), so nothing about a diff or an answer is worked out here. This
+(rig __window), so nothing about a diff or an answer is worked out here. This
 only reads the markup recto wrote. When recto renames a class, look here.
 """
 
