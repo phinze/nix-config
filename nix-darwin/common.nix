@@ -230,6 +230,7 @@ in
     "meetingbar"
     "mirendev/tap/miren" # Miren deploy CLI, via the tap declared above
     "obs"
+    "omlx" # Local model server for Pi, see home-manager/phinze/pi.nix
     "orcaslicer"
     "petal"
     "raycast"

@@ -328,6 +328,11 @@ None of this is declarable:
   `session`, so the login comes back with it.
 - **personal-tasks**: `personal-tasks personal login`. The token lives in the
   login Keychain under `veans`, so a wipe takes it with it.
+- **oMLX** (local models for Pi): in its Welcome screen keep the default folder
+  and port, since `pi.nix` expects both, and make up an API key; Pi reads it
+  back from `~/.omlx/settings.json`. Then download
+  `mlx-community/Qwen4-35B-A3B-4bit` (32 GB) from Downloads and pick it in Pi
+  with `/model`.
 - **terminal-notifier**: allow its notifications (Banners or Alerts), or the
   nix-config-sync Install offers never appear. See
   `nix-darwin/phinze-mrn-mbp/SYNC.md`.

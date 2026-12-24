@@ -58,6 +58,48 @@ let
     };
   };
 
+  # Local models on the Mac, served by the oMLX menu bar app (a cask in
+  # nix-darwin/common.nix). It runs MLX models only, so the Linux hosts have
+  # nothing to talk to. First-run setup is in BOOTSTRAP.md.
+  #
+  # Leave Pi alone in oMLX's Integrations tab, and don't use `omlx launch pi`:
+  # both write models.json themselves, and this one is read-only.
+  localModels = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+    providers.omlx = {
+      baseUrl = "http://127.0.0.1:8000/v1";
+      api = "openai-completions";
+      # oMLX's first-run screen insists on an API key and keeps it here, so
+      # read it from there rather than hold a second copy to drift. Pi runs
+      # this on each request.
+      apiKey = "!${lib.getExe pkgs.jq} -r '.auth.api_key // empty' ${home}/.omlx/settings.json";
+      models = [
+        {
+          # oMLX names a model after its folder, without the Hugging Face org.
+          id = "Qwen4-35B-A3B-4bit";
+          name = "Qwen4 35B A3B (local)";
+          input = [
+            "text"
+            "image"
+          ];
+          # The model goes to 1M. 256k is what has been reported to fit on a
+          # 64 GB Mac, and maxTokens is oMLX's own default output cap.
+          contextWindow = 262144;
+          maxTokens = 32768;
+          reasoning = true;
+          # The model has four levels: off, low, high, xhigh. oMLX folds
+          # Pi's others into those, so hide them instead of offering
+          # duplicates. Pi's default of medium then lands on high.
+          thinkingLevelMap = {
+            off = "off";
+            minimal = null;
+            medium = null;
+            xhigh = "xhigh";
+          };
+        }
+      ];
+    };
+  };
+
   # The keys nix owns in ~/.pi/agent/settings.json. Pi writes to the same file
   # (theme, changelog version, a Ctrl+S model save), so this is merged in on
   # activation rather than symlinked; see piMutableConfig below.
@@ -119,6 +161,7 @@ let
   };
 
   json = pkgs.formats.json { };
+  modelsFile = json.generate "pi-models.json" (lib.recursiveUpdate models localModels);
   settingsFile = json.generate "pi-settings.json" settings;
   mcpAdapterFile = json.generate "pi-mcp-adapter.json" mcpAdapter;
 
@@ -152,7 +195,7 @@ in
     ".pi/agent/AGENTS.md".source = piGlobal;
     # Read-only input; Pi keeps its own writable model state in
     # models-store.json alongside.
-    ".pi/agent/models.json".source = json.generate "pi-models.json" models;
+    ".pi/agent/models.json".source = modelsFile;
   };
 
   # settings.json and mcp-adapter.json both have a second writer (Pi itself,
