@@ -523,11 +523,11 @@
     },
     "nixpkgs-small": {
       "locked": {
-        "lastModified": 1798044638,
-        "narHash": "sha256-JOsc7SUoEr+BGMUP5t9LaRin3yTlg3ulLw74i2LN/Tg=",
+        "lastModified": 1798068300,
+        "narHash": "sha256-gQyrbvlxBSmtljjImLfVQ4Lwve2byQSWufjuZJlOPIM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a48263920bd0e5a4d268fbee6c177f240e631321",
+        "rev": "4365aeb21ac258ef204a20bb47ad3c797ffdca85",
         "type": "github"
       },
       "original": {
@@ -683,7 +683,7 @@
         "lastModified": 1798051206,
         "narHash": "sha256-B2vB6oqRvxHfQzB3915ORkmKhb2yiaWJegSKcI2hCDw=",
         "ref": "refs/heads/main",
-        "rev": "dd812110f00c19a6b25f0a3ba9e05e5cc5db04fb",
+        "rev": "4c603d1f01d72eb2d3bcba449e6d142253610c0d",
         "revCount": 154,
         "type": "git",
         "url": "https://github.com/phinze/pim-stuff.git"
