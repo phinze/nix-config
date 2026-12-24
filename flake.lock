@@ -2,11 +2,11 @@
   "nodes": {
     "agent-private": {
       "locked": {
-        "lastModified": 1795929976,
-        "narHash": "sha256-lAcUhk9mfHd9KxTIaXIuJ+rCcSJc8/RHRiHW+E5Rgk0=",
+        "lastModified": 1798147500,
+        "narHash": "sha256-o9RbHuPRlmFSeDX1tn8OCgc0IfFcQPlQ3+lxZds9gko=",
         "ref": "refs/heads/main",
-        "rev": "19c2e3c0742513de3a53d9641beff5b29b0a8086",
-        "revCount": 6,
+        "rev": "52f32abfc3a035504df838c8f846c36600a07e48",
+        "revCount": 7,
         "type": "git",
         "url": "https://github.com/phinze/agent-private.git"
       },
