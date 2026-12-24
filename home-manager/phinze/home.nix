@@ -56,6 +56,8 @@ in
     ./modules/claude-mem-sampler.nix
     # rig serve on foxtrotbase, and the Mac radar's surface pointing at it
     ./modules/rig-surfaces.nix
+    # Plannotator's Inbox on foxtrotbase, a trial
+    ./modules/plannotator.nix
     # The Mac's iMessage reader: a launchd broker holding Full Disk Access
     ./modules/pim-imsgd.nix
     # Hourly memex commit+push (gated by nodeConfig.isMemexHost)
@@ -442,15 +444,15 @@ in
     # double-agent. Connected directly, the Mac's toast names the real caller
     # (rig, process chain). ssh sessions carry no REX_BLOCK and keep
     # double-agent. Rex's own agent forwarding covers only ssh:// hosts so far.
-    shellInit = lib.mkIf (
-      pkgs.stdenv.hostPlatform.isLinux && osConfig.networking.hostName == "foxtrotbase"
-    ) (
-      lib.mkAfter ''
-        if set -q REX_BLOCK; and test -S ${lib.escapeShellArg bankshotAgentSocket}
-          set -gx SSH_AUTH_SOCK ${lib.escapeShellArg bankshotAgentSocket}
-        end
-      ''
-    );
+    shellInit =
+      lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && osConfig.networking.hostName == "foxtrotbase")
+        (
+          lib.mkAfter ''
+            if set -q REX_BLOCK; and test -S ${lib.escapeShellArg bankshotAgentSocket}
+              set -gx SSH_AUTH_SOCK ${lib.escapeShellArg bankshotAgentSocket}
+            end
+          ''
+        );
 
     plugins = with pkgs.fishPlugins; [
       {
