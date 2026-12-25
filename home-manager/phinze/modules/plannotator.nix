@@ -46,6 +46,13 @@ lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && osConfig.networking.hostName == "f
     draft what other people will see, and wait for his go.
 
     If you don't have the tool, carry on with the briefing as before.
+
+    If you're the chief of staff: a rig's open questions can now be in either
+    place, so read both `rig ls`/`rig gates` and `plannotator inbox questions
+    list --json`. Tell rigs to put gates in the Inbox, not on their pages. Don't
+    repost a rig's question under your own name; name it and link its thread.
+    Everything the chief-of-staff skill says about waiting on Paul's own answer
+    applies to Inbox answers too.
   '';
 
   # foxtrotbase is a tagged node, which has no owner, so the Inbox lets nobody
