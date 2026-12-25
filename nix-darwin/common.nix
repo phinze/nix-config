@@ -231,7 +231,6 @@ in
     "mirendev/tap/miren" # Miren deploy CLI, via the tap declared above
     "obs"
     "orcaslicer"
-    "petal"
     "raycast"
     "rectangle"
     "rocket"
@@ -239,7 +238,6 @@ in
     "slack"
     "steam"
     "tailscale-app"
-    "tuple"
     "zen"
     "zoom"
   ];
