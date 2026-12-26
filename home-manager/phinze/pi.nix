@@ -7,14 +7,15 @@
 let
   home = config.home.homeDirectory;
 
-  # Secrets live outside the store and outside any repo. The LithosAI key is
-  # created by hand from the console; the OAuth file key is minted on first
-  # activation (below) and only ever read by the wrapper.
+  # Secrets live outside the store and outside any repo. The LithosAI and
+  # co-op keys are created by hand in their consoles; the OAuth file key is
+  # minted on first activation (below) and only ever read by the wrapper.
   lithosTokenFile = "${home}/.config/lithosai/token";
+  coopTokenFile = "${home}/.config/inference-coop/token";
   oauthKeyFile = "${home}/.config/pi/mcp-oauth-key";
 
-  # Pi is the agent we run against LithosAI, whose API is plain OpenAI Chat
-  # Completions. Claude Code can only reach it through a LiteLLM
+  # Pi is the agent we run against the co-op and LithosAI, whose APIs are plain
+  # OpenAI Chat Completions. Claude Code can only reach those through a LiteLLM
   # translation proxy; Pi speaks the protocol natively, so nothing sits in
   # between. Stable nixpkgs is a dozen releases behind, hence unstable.
   piPackage = pkgs.unstable.pi-coding-agent;
@@ -56,14 +57,79 @@ let
         }
       ];
     };
+
+    # Inference Cooperative: $15 of usage a month with the membership, then
+    # requests stop rather than bill. These are its version-free aliases for
+    # models run in Tinfoil's enclaves. Limits, prices, and effort levels come
+    # from https://docs.inference.coop/guides/models/, except maxTokens, which
+    # it doesn't publish.
+    #
+    # If deepseek-flash-tee is down, the gateway answers with gpt-oss-120b
+    # (131k context) instead of failing. glm-tee has no such fallback.
+    providers.inference-coop = {
+      baseUrl = "https://gateway.inference.coop/v1";
+      api = "openai-completions";
+      apiKey = "$INFERENCE_COOP_API_KEY";
+      # Pi assumes an unknown host takes OpenAI's own extras. Send plain
+      # system messages instead, which every open-model server accepts.
+      compat = {
+        supportsDeveloperRole = false;
+        supportsStore = false;
+      };
+      models = [
+        {
+          id = "deepseek-flash-tee";
+          name = "DeepSeek V4.1 Flash (co-op)";
+          input = [
+            "text"
+            "image"
+          ];
+          contextWindow = 1000000;
+          maxTokens = 32768;
+          reasoning = true;
+          thinkingLevelMap = {
+            off = "none";
+            minimal = null;
+            medium = null;
+            xhigh = "xhigh";
+            max = "max";
+          };
+          cost = {
+            input = 0.60;
+            output = 1.45;
+            cacheRead = 0.01;
+            cacheWrite = 0;
+          };
+        }
+        {
+          id = "glm-tee";
+          name = "GLM 5.3 (co-op)";
+          contextWindow = 1000000;
+          maxTokens = 32768;
+          reasoning = true;
+          thinkingLevelMap = {
+            off = null;
+            minimal = null;
+            medium = null;
+            max = "max";
+          };
+          cost = {
+            input = 1.80;
+            output = 5.75;
+            cacheRead = 0.45;
+            cacheWrite = 0;
+          };
+        }
+      ];
+    };
   };
 
   # The keys nix owns in ~/.pi/agent/settings.json. Pi writes to the same file
   # (theme, changelog version, a Ctrl+S model save), so this is merged in on
   # activation rather than symlinked; see piMutableConfig below.
   settings = {
-    defaultProvider = "lithosai";
-    defaultModel = "moonshotai/Kimi-K3";
+    defaultProvider = "inference-coop";
+    defaultModel = "deepseek-flash-tee";
 
     # Thinking starts collapsed; Ctrl+T expands it for the session. Since nix
     # wins on merge, every switch resets this default.
@@ -126,9 +192,9 @@ let
   # with an opening paragraph about Pi's own layout.
   piGlobal = ./pi-global.md;
 
-  # `pi` on PATH is this wrapper. It reads both secrets from files at launch,
+  # `pi` on PATH is this wrapper. It reads its secrets from files at launch,
   # so nothing sensitive is baked into the store or left in a shell profile.
-  # A missing token is not fatal: Pi still starts, and says the LithosAI
+  # A missing token is not fatal: Pi still starts, and says that provider's
   # models are unavailable.
   piWrapper = pkgs.writeShellApplication {
     name = "pi";
@@ -136,6 +202,10 @@ let
       if [[ -z "''${LITHOSAI_API_KEY:-}" && -r ${lithosTokenFile} ]]; then
         LITHOSAI_API_KEY=$(<${lithosTokenFile})
         export LITHOSAI_API_KEY
+      fi
+      if [[ -z "''${INFERENCE_COOP_API_KEY:-}" && -r ${coopTokenFile} ]]; then
+        INFERENCE_COOP_API_KEY=$(<${coopTokenFile})
+        export INFERENCE_COOP_API_KEY
       fi
       if [[ -z "''${PI_MCP_ADAPTER_OAUTH_FILE_KEY:-}" && -r ${oauthKeyFile} ]]; then
         PI_MCP_ADAPTER_OAUTH_FILE_KEY=$(<${oauthKeyFile})

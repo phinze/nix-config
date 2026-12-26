@@ -34,7 +34,7 @@ in
     ./modules/launchd-launchers.nix
     # Claude Code configuration (package + statusline)
     ./claude-code.nix
-    # Pi coding agent on LithosAI (wrapper + models + Linear MCP adapter)
+    # Pi coding agent on open models (wrapper + models + Linear MCP adapter)
     ./pi.nix
     # Durable private tasks shared by human and agents
     inputs.agent-private.homeManagerModules.personal-tasks
@@ -347,6 +347,7 @@ in
         "~/.codex/.credentials.json"
         "~/.config/fabric/.claude_oauth"
         "~/.config/lithosai/token"
+        "~/.config/inference-coop/token"
         "~/.config/pi/mcp-oauth-key"
         "~/.config/instaloader/session-*"
         "~/.local/share/atuin/session"
