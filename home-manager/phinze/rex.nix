@@ -334,16 +334,47 @@ in
           end,
         })
 
-        -- Bring the Plannotator Inbox forward, where agents leave questions while
-        -- we try it out (modules/plannotator.nix). Also an Add to Dock app, and
-        -- it has the rig window's old key; that one stays in the palette.
+        -- Bring the Plannotator Inbox forward, on the thread for the rig on
+        -- screen. It's where agents leave questions while we try it out
+        -- (modules/plannotator.nix), and like the rig window it's an Add to
+        -- Dock app, which opens a link to its own site when handed one.
+        --
+        -- A rig's session and its Claude session share a name, so that's the
+        -- match. A rig with no thread yet gets the main list. /sessions is what
+        -- Plannotator's own window reads rather than a published API, so if
+        -- the lookup fails the app still comes up, just where it was left.
+        local INBOX = "https://foxtrotbase.swallow-galaxy.ts.net:7298/"
+        local function inbox_url(session_id)
+          local view = rex.call("session.view", { session_id = session_id })
+          local rig = view and view.label and view.label:match("^%s*(.-)%s*$")
+          if not rig or rig == "" then return nil end
+          local r = rex.exec({ "/usr/bin/curl", "-fsS", "--max-time", "3",
+            INBOX .. "api/inbox/sessions" }, { timeout = 5 })
+          if r == nil or not r.ok then return nil end
+          local ok, list = pcall(rex.json.decode, r.stdout)
+          if not ok or type(list) ~= "table" then return nil end
+          local thread, newest
+          for _, p in ipairs(list.projects or {}) do
+            for _, s in ipairs(p.sessions or {}) do
+              local t = s.last_thread
+              if s.label == rig and type(t) == "table" and t.id
+                and (newest == nil or (t.at or "") > newest) then
+                thread, newest = t.id, t.at or ""
+              end
+            end
+          end
+          return thread and INBOX .. "#thread=" .. thread or INBOX
+        end
+
         rex.action({
           name = "inbox",
           title = "Show Plannotator Inbox",
           category = "Rig",
-          keywords = "plannotator inbox questions asks decisions web app show",
-          run = function()
-            local r, err = rex.exec({ "/usr/bin/open", "-a", "Plannotator" }, { timeout = 10 })
+          keywords = "plannotator inbox questions asks decisions web app show rig",
+          run = function(ctx)
+            local cmd = { "/usr/bin/open", "-a", "Plannotator" }
+            cmd[#cmd + 1] = inbox_url(ctx.session_id)
+            local r, err = rex.exec(cmd, { timeout = 10 })
             if r == nil then error("open failed: " .. tostring(err), 0) end
             if not r.ok then error("couldn't open the Plannotator app: " .. r.stderr, 0) end
           end,
