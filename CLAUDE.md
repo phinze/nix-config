@@ -167,6 +167,7 @@ This repo is the source of truth for Claude Code configuration. Skills, CLAUDE.m
 
 ## Important Notes
 
+- This repository is public. Keep personal details out of commit messages, comments and docs: Paul's circumstances, preferences and reasons, rig names, and other people. Say what changed and the technical reason for it.
 - The repository uses Determinate Nix on macOS (nix.enable = false in darwin configs)
 - SSH keys are managed in system configurations for inter-machine access
 - Home-manager configurations are platform-aware using conditional logic
