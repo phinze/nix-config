@@ -59,13 +59,15 @@ let
     };
 
     # Inference Cooperative: $15 of usage a month with the membership, then
-    # requests stop rather than bill. These are its version-free aliases for
-    # models run in Tinfoil's enclaves. Limits, prices, and effort levels come
-    # from https://docs.inference.coop/guides/models/, except maxTokens, which
-    # it doesn't publish.
+    # requests stop rather than bill. Green models run at GreenPT on renewable
+    # energy, with privacy by policy; the -tee ones run in Tinfoil's enclaves,
+    # energy undisclosed. Limits, prices, and effort levels come from
+    # https://docs.inference.coop/guides/models/, except maxTokens, which it
+    # doesn't publish. GreenPT bills in euros, so its dollar prices drift.
     #
-    # If deepseek-flash-tee is down, the gateway answers with gpt-oss-120b
-    # (131k context) instead of failing. glm-tee has no such fallback.
+    # When a DeepSeek route is down the gateway quietly answers with another
+    # model: green falls back to the Tinfoil one, and that to gpt-oss-120b
+    # (131k context). GLM has no fallback.
     providers.inference-coop = {
       baseUrl = "https://gateway.inference.coop/v1";
       api = "openai-completions";
@@ -78,8 +80,40 @@ let
       };
       models = [
         {
+          id = "deepseek-flash-green";
+          name = "DeepSeek V4.1 Flash (co-op, green)";
+          input = [
+            "text"
+            "image"
+          ];
+          contextWindow = 1000000;
+          maxTokens = 32768;
+          reasoning = true;
+          thinkingLevelMap.off = "none";
+          cost = {
+            input = 0.395;
+            output = 1.59;
+            cacheRead = 0.044;
+            cacheWrite = 0;
+          };
+        }
+        {
+          id = "greenpt/glm-5.3";
+          name = "GLM 5.3 (co-op, green)";
+          contextWindow = 1000000;
+          maxTokens = 32768;
+          reasoning = true;
+          thinkingLevelMap.off = "none";
+          cost = {
+            input = 1.21;
+            output = 4.83;
+            cacheRead = 0.30;
+            cacheWrite = 0;
+          };
+        }
+        {
           id = "deepseek-flash-tee";
-          name = "DeepSeek V4.1 Flash (co-op)";
+          name = "DeepSeek V4.1 Flash (co-op, private)";
           input = [
             "text"
             "image"
@@ -103,7 +137,7 @@ let
         }
         {
           id = "glm-tee";
-          name = "GLM 5.3 (co-op)";
+          name = "GLM 5.3 (co-op, private)";
           contextWindow = 1000000;
           maxTokens = 32768;
           reasoning = true;
@@ -129,7 +163,7 @@ let
   # activation rather than symlinked; see piMutableConfig below.
   settings = {
     defaultProvider = "inference-coop";
-    defaultModel = "deepseek-flash-tee";
+    defaultModel = "deepseek-flash-green";
 
     # Thinking starts collapsed; Ctrl+T expands it for the session. Since nix
     # wins on merge, every switch resets this default.
