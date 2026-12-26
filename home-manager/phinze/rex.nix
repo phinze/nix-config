@@ -334,10 +334,25 @@ in
           end,
         })
 
+        -- Bring the Plannotator Inbox forward, where agents leave questions while
+        -- we try it out (modules/plannotator.nix). Also an Add to Dock app, and
+        -- it has the rig window's old key; that one stays in the palette.
+        rex.action({
+          name = "inbox",
+          title = "Show Plannotator Inbox",
+          category = "Rig",
+          keywords = "plannotator inbox questions asks decisions web app show",
+          run = function()
+            local r, err = rex.exec({ "/usr/bin/open", "-a", "Plannotator" }, { timeout = 10 })
+            if r == nil then error("open failed: " .. tostring(err), 0) end
+            if not r.ok then error("couldn't open the Plannotator app: " .. r.stderr, 0) end
+          end,
+        })
+
         -- The radar keys hop now; the radar itself stays in the palette.
         rex.bind("cmd+shift+r", "rig_hop")
         rex.bind("prefix/r", "rig_hop")
-        rex.bind("prefix/w", "rig_window")
+        rex.bind("prefix/w", "inbox")
         rex.bind("prefix/t", "session.switch")
         rex.bind("prefix/s", "pane.split.down")
         rex.bind("prefix/v", "pane.split.right")
