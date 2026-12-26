@@ -196,6 +196,10 @@ in
       name = "mirendev/tap";
       clone_target = "https://github.com/mirendev/homebrew-tap";
     }
+    {
+      name = "stuible/tap";
+      clone_target = "https://github.com/stuible/homebrew-tap";
+    }
   ];
 
   homebrew.brews = [
@@ -237,6 +241,10 @@ in
     "screenflow"
     "slack"
     "steam"
+    # Hides macOS 27.3's Protection Override indicator for trusted apps only.
+    # Trust and file access are granted in the app. Uninstalling the cask puts
+    # the macOS settings it changed back.
+    "stuible/tap/disbar"
     "tailscale-app"
     "zen"
     "zoom"
