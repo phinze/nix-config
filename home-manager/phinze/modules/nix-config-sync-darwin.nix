@@ -26,11 +26,13 @@ let
       pkgs.coreutils
       pkgs.jq
       pkgs.gh
+      pkgs.gnugrep
     ];
     text = ''
       export PATH="$PATH:/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin"
       STATE_DIR=${lib.escapeShellArg stateDir}
       LOG_DIR=${lib.escapeShellArg logDir}
+      PROFILE_DIR=/nix/var/nix/profiles
       NOTIFIER=/opt/homebrew/bin/terminal-notifier
       ACTIVATOR=${lib.escapeShellArg "${activate}/bin/nix-config-sync-activate"}
       HOST=phinze-mrn-mbp

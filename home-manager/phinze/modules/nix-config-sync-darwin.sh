@@ -35,6 +35,60 @@ record_deployment() {
   mv "$STATE_DIR/deployed.json.tmp" "$STATE_DIR/deployed.json"
 }
 
+# One line of history.jsonl: what an install brought in. Commits someone wrote
+# are kept as "abc1234 subject". The integrator's "sync: a, b; skip c" bumps
+# outnumber them, so those collapse to the inputs that moved, rarest first:
+# the ones that move every day are the least news.
+landed_entry() { # previous-revision revision installed-at
+  local log=""
+  if [[ -n "$1" ]]; then
+    log=$(git -C "$STATE_DIR/repo" log --format='%h %s' -n 500 "$1..$2" 2>/dev/null) || log=""
+  fi
+  jq -cn --arg revision "$2" --arg time "$3" --arg log "$log" '
+    ($log | split("\n") | map(select(length > 0))) as $all
+    | {revision: $revision, installed_at: $time,
+       changes: ($all | map(select(test("^[0-9a-f]+ sync: ") | not))),
+       updates: ($all | map(select(test("^[0-9a-f]+ sync: "))
+           | sub("^[0-9a-f]+ sync: "; "") | sub("; skip .*$"; "") | split(", ")[])
+         | group_by(.) | sort_by(length) | map(.[0]))}'
+}
+
+# Append to the history, dropping lines that don't parse and the oldest past
+# 500. Call it as `record_landed ... || true`: the install has already
+# happened, and a log that can't be written must not report it as failed.
+record_landed() { # previous-revision revision
+  local history="$STATE_DIR/history.jsonl" entry
+  entry=$(landed_entry "$1" "$2" "$(date -u +%FT%TZ)") || return
+  {
+    if [[ -f "$history" ]]; then
+      jq -cR 'fromjson? | objects' "$history" | tail -n 499
+    fi
+    printf '%s\n' "$entry"
+  } > "$history.tmp" || return
+  mv "$history.tmp" "$history"
+}
+
+# Fill in installs from before the history existed, once. Each system
+# generation knows its revision and when it was set, but it's set before
+# activation, so only the ones install.log says finished count as landed.
+seed_history() {
+  local history="$STATE_DIR/history.jsonl" link revision seconds time previous=""
+  [[ ! -e "$history" && -d "$STATE_DIR/repo/.git" ]] || return 0
+  : > "$history.tmp" || return
+  while IFS= read -r link; do
+    revision=$(jq -r '.configurationRevision // empty' "$link/darwin-version.json" 2>/dev/null) || continue
+    [[ "$revision" =~ ^[0-9a-f]{40}$ && "$revision" != "$previous" ]] || continue
+    grep -qF "Installed ${revision:0:12}" "$LOG_DIR/install.log" 2>/dev/null || continue
+    if [[ -n "$previous" ]]; then
+      seconds=$(stat -c %Y "$link") || continue
+      time=$(date -u -d "@$seconds" +%FT%TZ) || continue
+      landed_entry "$previous" "$revision" "$time" >> "$history.tmp" || continue
+    fi
+    previous="$revision"
+  done < <(printf '%s\n' "$PROFILE_DIR"/system-*-link | sort -V)
+  mv "$history.tmp" "$history"
+}
+
 # The offer lives in pending.json, not in this notification. Clicking it runs
 # the same `install` command a terminal (or a future menubar app) would, and
 # dismissing or missing it costs nothing: the next tick nudges again.
@@ -89,6 +143,7 @@ cleanup_installer() {
 reconcile() {
   local candidate current deployed_revision deployed_system built token changes
   local forced=0
+  seed_history || true
   if [[ -f "$STATE_DIR/kicked" ]]; then
     forced=1
     rm -f "$STATE_DIR/kicked"
@@ -134,6 +189,7 @@ reconcile() {
   built=$(readlink -f "$STATE_DIR/result") || return
   if [[ "$built" == "$current" ]]; then
     record_deployment "$candidate" "$built"
+    record_landed "$deployed_revision" "$candidate" || true
     set_status current "${candidate:0:12} produces the already active system"
     return 0
   fi
@@ -177,7 +233,7 @@ request_install() {
 }
 
 install_pending() {
-  local token candidate built previous forced
+  local token candidate built previous forced deployed_revision
   if [[ ! -f "$STATE_DIR/pending.json" ]]; then
     echo "No pending offer; run nix-config-sync kick" >&2
     return 1
@@ -221,7 +277,9 @@ install_pending() {
     echo "Activation returned without making the offered system current" >&2
     return 1
   fi
+  deployed_revision=$(jq -r '.revision' "$STATE_DIR/deployed.json" 2>/dev/null || true)
   record_deployment "$candidate" "$built"
+  record_landed "$deployed_revision" "$candidate" || true
   rm -f "$STATE_DIR/pending.json"
   set_status current "Installed ${candidate:0:12}"
   notify "Configuration ${candidate:0:12} installed."

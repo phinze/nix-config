@@ -32,6 +32,9 @@ work=$(mktemp -d)
 work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"; if [[ -n "${worker_state:-}" ]]; then /bin/launchctl bootout "gui/$(id -u)/org.phinze.nix-sync-test.install.$worker_token" 2>/dev/null || true; rm -rf "$worker_state"; fi' EXIT
 STATE_DIR="$work/state"
+LOG_DIR="$work/logs"
+PROFILE_DIR="$work/profiles"
+mkdir -p "$LOG_DIR" "$PROFILE_DIR"
 HOST=phinze-mrn-mbp
 main_revision=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 old_revision=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
@@ -62,6 +65,11 @@ git() {
     fetch) return "$fetch_exit" ;;
     rev-parse) echo "$main_revision" ;;
     log) printf '%s\n' "${main_revision:0:7} newer commit" "${old_revision:0:7} older commit" ;;
+    -C)
+      [[ "$3" == log ]] || return 1
+      printf '%s\n' "aaaaaaa mac: drop an app" "ccccccc sync: rex, nixpkgs-small; skip iso" \
+        "ddddddd sync: nixpkgs-small" "eeeeeee sync-docs: not a bump"
+      ;;
     clone|reset|clean) return 0 ;;
     *) echo "Unexpected git command: $*" >&2; return 1 ;;
   esac
@@ -73,7 +81,7 @@ nix() {
   if [[ "$unplug_during_build" == yes ]]; then power=no; fi
 }
 reset_case() {
-  rm -f "$STATE_DIR/"*.json "$work/opened"
+  rm -rf "$STATE_DIR/"*.json "$STATE_DIR/"history.jsonl* "$work/opened" "$PROFILE_DIR/"* "$LOG_DIR/"*
   : > "$work/actions"
   : > "$work/notifications"
   : > "$work/commands"
@@ -89,6 +97,7 @@ reset_case() {
   switch_during_auth=no
   unplug_during_build=no
 }
+landed_count() { jq -s length "$STATE_DIR/history.jsonl"; }
 phase_is() { [[ "$(jq -r .phase "$STATE_DIR/status.json")" == "$1" ]]; }
 offer() {
   reconcile
@@ -288,7 +297,58 @@ offer
 activation_exit=1
 if install_pending "$token"; then echo "failed activation succeeded" >&2; exit 1; fi
 [[ "$(jq -r .revision "$STATE_DIR/deployed.json")" == "$old_revision" ]]
-passed "failed activation preserves last successful deployment"
+[[ "$(landed_count)" == 0 ]]
+passed "failed activation preserves last successful deployment and logs nothing as landed"
+
+reset_case
+record_deployment "$old_revision" "$initial_system"
+offer
+auth_exit=1
+install_pending "$token"
+[[ "$(landed_count)" == 0 ]]
+auth_exit=0
+install_pending "$token"
+[[ "$(landed_count)" == 1 ]]
+jq -e --arg revision "$main_revision" '.revision == $revision
+  and (.installed_at | fromdateiso8601 > 0)
+  and .changes == ["aaaaaaa mac: drop an app", "eeeeeee sync-docs: not a bump"]
+  and .updates == ["rex", "nixpkgs-small"]' "$STATE_DIR/history.jsonl" >/dev/null
+passed "a cancelled install isn't logged; the finished one is, with bumps folded"
+
+reset_case
+offer
+printf 'not json\n{"revision":"kept"}\n{"revision":"cut o' > "$STATE_DIR/history.jsonl"
+install_pending "$token"
+phase_is current
+[[ "$(jq -r .revision "$STATE_DIR/history.jsonl")" == "kept"$'\n'"$main_revision" ]]
+passed "a corrupt history heals and keeps its good lines"
+
+reset_case
+offer
+rm -f "$STATE_DIR/history.jsonl"
+mkdir "$STATE_DIR/history.jsonl.tmp"
+install_pending "$token" 2>/dev/null
+phase_is current
+[[ ! -e "$STATE_DIR/pending.json" ]]
+[[ "$(jq -r .revision "$STATE_DIR/deployed.json")" == "$main_revision" ]]
+passed "an unwritable history doesn't fail the install"
+
+reset_case
+n=8
+for revision in "$old_revision" "$(printf 'c%.0s' {1..40})" "$main_revision"; do
+  n=$((n + 1))
+  mkdir "$PROFILE_DIR/$n"
+  jq -n --arg r "$revision" '{configurationRevision: $r}' > "$PROFILE_DIR/$n/darwin-version.json"
+  ln -s "$PROFILE_DIR/$n" "$PROFILE_DIR/system-$n-link"
+  touch -h -d "@$((1700000000 + n))" "$PROFILE_DIR/system-$n-link"
+done
+printf 'nix-config-sync: current: Installed %s\n' "${old_revision:0:12}" "${main_revision:0:12}" > "$LOG_DIR/install.log"
+power=no
+reconcile
+[[ "$(jq -r '"\(.revision) \(.installed_at)"' "$STATE_DIR/history.jsonl")" == "$main_revision 2023-11-14T22:13:31Z" ]]
+reconcile
+[[ "$(landed_count)" == 1 ]]
+passed "earlier generations seed the history once, minus those that never finished"
 
 if [[ -x /usr/bin/lockf ]]; then
   /usr/bin/lockf -k "$work/lock" /bin/sh -c 'echo ready > "$1"; sleep 1' sh "$work/locked" &
