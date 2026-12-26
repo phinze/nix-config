@@ -25,6 +25,9 @@
 
     # The rig web window's https name, svc:rig over Tailscale Serve
     ../../modules/nixos/rig-window.nix
+
+    # The Hermes trial's page, svc:hermes
+    ../../modules/nixos/hermes-web.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
