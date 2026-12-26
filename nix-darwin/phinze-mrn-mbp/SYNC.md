@@ -47,6 +47,20 @@ or activation failure leaves the last successful deployment record unchanged.
 Activation is not transactional: failures may leave partial changes, including
 a changed system profile, and need inspection before retrying.
 
+## What has landed
+
+Each finished install appends a line to `history.jsonl` in the state directory:
+the revision, when it finished, the commits it brought in, and the inputs that
+automated `sync:` bumps moved. Bankshot's menubar shows these as Landed. A
+cancelled, deferred, or failed install writes nothing, and a history that can't
+be read or written never stops an install. The file keeps the last 500 installs.
+
+When there's no history yet, the next scheduled run fills it in from the system
+generations still on disk, counting only those `install.log` says finished.
+
+The commits are everything on `main` since the last install, so ones that only
+affect other hosts are listed too.
+
 ## Commands
 
 - `nix-config-sync kick` asks launchd to check now, and that check runs even on
