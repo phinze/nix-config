@@ -128,6 +128,8 @@ in
     enable = true;
     addToSystemPackages = true;
     environmentFiles = keyFiles;
+    # Where Hermes's own notes skill looks.
+    environment.OBSIDIAN_VAULT_PATH = memex;
 
     mcpServers = {
       # Vikunja, as bot-hermes, through the public door in phinze/infra
