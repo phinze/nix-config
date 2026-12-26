@@ -133,6 +133,11 @@
     # first stable release.
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Hermes Agent, for the trial on nixos/hermes. Pinned to a release and
+    # bumped by hand. Its nixpkgs stays its own: it needs a Python our stable
+    # pin may not have, and upstream only tests against theirs.
+    hermes-agent.url = "github:NousResearch/hermes-agent/v1.1.1";
   };
 
   outputs =
@@ -235,6 +240,14 @@
           specialArgs = { inherit inputs outputs; };
           modules = [
             ./nixos/homegate/configuration.nix
+          ];
+        };
+
+        # Hermes Agent trial, walled off on its own network on pixiu
+        hermes = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs outputs; };
+          modules = [
+            ./nixos/hermes/configuration.nix
           ];
         };
       };
