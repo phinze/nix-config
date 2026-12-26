@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795884610,
-        "narHash": "sha256-1GCg7wLBhO9p+DkPNWs3/c65A7YYcNuZJD+JbRc7Rfs=",
+        "lastModified": 1798295425,
+        "narHash": "sha256-EiC0mA9rfmTu53oP6xSWEDjzgD5FnVaprvgLTTHMd+4=",
         "owner": "phinze",
         "repo": "bankshot",
-        "rev": "61894b5c562e5b2aed19820944b8ed2c6368b3d9",
+        "rev": "9e8003f38ad98bb2d0673c9d22828f99524900dc",
         "type": "github"
       },
       "original": {
