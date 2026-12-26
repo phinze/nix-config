@@ -149,9 +149,10 @@ in
     documents."AGENTS.md" = ''
       # Where things are
 
-      - `${memex}` is a read-only copy of your owner's notes, refreshed every 15
-        minutes. Start with its README or CLAUDE.md for the layout. You can't
-        edit it; if a note should change, say so in your reply.
+      - `${memex}` is a read-only copy of your owner's notes. Run
+        `memex-refresh` before you first use it in a conversation, so it's
+        current. Start with its README for the layout. You can't edit it; if a
+        note should change, say so in your reply.
       - The `tasks` tools are their task tracker, and you can change it.
       - The `fastmail` tools read and change their email, calendar and contacts.
         They can't send email: leave a draft instead. Ask before you delete
@@ -193,23 +194,39 @@ in
   system.activationScripts.hermes-agent-setup.deps = [ "hermes-key" ];
 
   # Root fetches the notes with a read-only deploy key that Hermes can't see.
-  # GitHub also answers SSH on 443, the only way out of here.
+  # Hermes asks for a fetch by running memex-refresh, which connects to a socket;
+  # its sandbox rules out sudo. GitHub also answers SSH on 443, the only way out.
   programs.ssh.knownHosts."[ssh.github.com]:443".publicKey =
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
   systemd.tmpfiles.rules = [ "d ${memex} 0750 root hermes -" ];
-  systemd.services.memex-pull = {
+  systemd.sockets.memex-refresh = {
+    description = "Hermes asks here for fresh notes";
+    wantedBy = [ "sockets.target" ];
+    listenStreams = [ "/run/memex-refresh.sock" ];
+    socketConfig = {
+      Accept = true;
+      MaxConnections = 1;
+      SocketUser = "root";
+      SocketGroup = "hermes";
+      SocketMode = "0660";
+    };
+  };
+  systemd.services."memex-refresh@" = {
     description = "Refresh the read-only copy of memex";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
     path = [
       pkgs.git
       pkgs.openssh
     ];
-    environment.GIT_SSH_COMMAND = "ssh -i ${keyDir}/memex-deploy -o IdentitiesOnly=yes";
+    environment.GIT_SSH_COMMAND = "ssh -i ${keyDir}/memex-deploy -o IdentitiesOnly=yes -o ConnectTimeout=10";
     serviceConfig = {
-      Type = "oneshot";
       UMask = "0027";
       Group = "hermes";
+      # Never reads what the caller sends.
+      StandardInput = "null";
+      StandardOutput = "socket";
+      StandardError = "journal";
+      TimeoutStartSec = 60;
+      RuntimeMaxSec = 60;
     };
     script = ''
       if [ ! -e ${keyDir}/memex-deploy ]; then
@@ -217,21 +234,21 @@ in
       fi
       cd ${memex}
       [ -d .git ] || git init -q -b main
-      git fetch -q --depth 1 ssh://git@ssh.github.com:443/phinze/memex.git main
-      git reset -q --hard FETCH_HEAD
-      git clean -qfd
+      if git fetch -q --depth 1 ssh://git@ssh.github.com:443/phinze/memex.git main; then
+        git reset -q --hard FETCH_HEAD
+        git clean -qfd
+        echo "Up to date. Last change: $(git log -1 --format=%cd)"
+      else
+        echo "Couldn't refresh. This copy's last change: $(git log -1 --format=%cd)"
+      fi
     '';
-  };
-  systemd.timers.memex-pull = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "1min";
-      OnUnitActiveSec = "15min";
-    };
   };
 
   environment.systemPackages = [
     setKey
+    (pkgs.writeShellScriptBin "memex-refresh" ''
+      exec ${pkgs.socat}/bin/socat -T 60 -u UNIX-CONNECT:/run/memex-refresh.sock STDOUT
+    '')
     setPassword
   ];
 
