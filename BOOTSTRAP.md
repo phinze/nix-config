@@ -425,8 +425,7 @@ caching over them.
 Licences ride along in those files, which is the part worth knowing before you
 go hunting through old email: iStat Menus keeps its licence and its whole
 menubar layout in `com.bjango.istatmenus.menubar.7`, and CleanShot keeps its
-`activationKey` in `pl.maketheweb.cleanshotx`. ScreenFlow's is machine-bound
-and time-limited, so that one really does need reactivating.
+`activationKey` in `pl.maketheweb.cleanshotx`.
 
 An app that was never launched has no live state to clobber, which makes this
 free — but only until you open it. Do the restore pass first.
