@@ -63,6 +63,8 @@ in
     # Post-reinstall walk through the macOS permission panes
     ./modules/mac-permissions.nix
     ./modules/hallpass.nix
+    # Hand the system screenshot shortcuts to CleanShot X
+    ./modules/mac-screenshot-keys.nix
     # Hourly memex commit+push (gated by nodeConfig.isMemexHost)
     ./modules/memex-autocommit.nix
     # Hourly main reconciliation + input bumps (gated by nodeConfig.isNixConfigSyncHost)
