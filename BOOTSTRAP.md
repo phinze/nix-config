@@ -397,9 +397,12 @@ switch to keep those banners out of the way.
 - **terminal-notifier**: allow its notifications (Banners or Alerts), or the
   nix-config-sync Install offers never appear. See
   `nix-darwin/squonk/SYNC.md`.
-- **Xcode**: `mas` installs it, but the developer directory stays on the
-  Command Line Tools from step 2. SwiftUI macro builds (dj's GUI, for one)
-  then fail with `plugin for module 'SwiftUIMacros' not found`. Switch once:
+- **Xcode**: left out of the config so the first switch stays short. Add
+  `"Xcode" = 497799835;` to `homebrew.masApps` and switch again when you want
+  it; installed any other way, the next switch may remove it. The developer
+  directory stays on the Command Line Tools from step 2, so SwiftUI macro
+  builds (dj's GUI, for one) fail with `plugin for module 'SwiftUIMacros' not
+  found`. Switch once:
   `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
 - **dj** (music-stuff): its own re-provisioning steps live in that repo's
   `CLAUDE.md`, under "After a machine wipe".
