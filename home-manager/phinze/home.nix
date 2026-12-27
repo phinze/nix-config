@@ -102,8 +102,14 @@ in
         publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHjtn30SPh5eEZ85a69wN/JYUIdRqJ07wQW6aknnFUJx";
       }
       {
-        # The Mac's own key, so git and jj there sign without 1Password. Like
+        # squonk's own key, so git and jj there sign without 1Password. Like
         # foxtrotbase's, it is a GitHub signing key only.
+        name = "squonk";
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDNHQOY/SX4mtsmtYWQMz4RS6E7Wfq2NbyVT0ZrfBb3O";
+      }
+      {
+        # The same, from before a reinstall. The private half is gone; it stays
+        # so the commits it signed still verify.
         name = "phinze-mrn-mbp-local";
         publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPeMIdiYg8kuMsAq06CyTcG7H0vwd3gFmKAdFmb3cCP4";
       }
