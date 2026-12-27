@@ -114,7 +114,7 @@ in
     # file exists, so make the key before the host takes this config.
     localKeyFile = lib.mkIf (lib.elem osConfig.networking.hostName [
       "foxtrotbase"
-      "phinze-mrn-mbp"
+      "squonk"
     ]) "${config.home.homeDirectory}/.ssh/signing_${osConfig.networking.hostName}";
     emails = [
       "phinze@phinze.com"
@@ -1137,7 +1137,7 @@ in
         if osConfig.networking.hostName == "foxtrotbase" then
           {
             network = "tcp";
-            address = "phinze-mrn-mbp:61000";
+            address = "squonk:61000";
             tailnet = {
               enabled = true;
               allow = [ "phinze@github" ];

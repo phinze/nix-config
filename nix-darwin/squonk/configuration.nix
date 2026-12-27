@@ -19,9 +19,9 @@
   # Assistant guessed, which a wipe makes visible. Tailscale reads the machine
   # name when it registers a node and keeps it thereafter, so setting all three
   # here means a rebuilt machine joins the tailnet correctly named.
-  networking.hostName = "phinze-mrn-mbp";
-  networking.computerName = "phinze-mrn-mbp";
-  networking.localHostName = "phinze-mrn-mbp";
+  networking.hostName = "squonk";
+  networking.computerName = "squonk";
+  networking.localHostName = "squonk";
 
   # Understudy keeps the Cam Link 4K usable. Meeting apps use the
   # "Understudy" virtual camera; the agent behind it is the real Cam Link's

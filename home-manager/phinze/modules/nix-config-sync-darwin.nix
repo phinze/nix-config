@@ -35,7 +35,7 @@ let
       PROFILE_DIR=/nix/var/nix/profiles
       NOTIFIER=/opt/homebrew/bin/terminal-notifier
       ACTIVATOR=${lib.escapeShellArg "${activate}/bin/nix-config-sync-activate"}
-      HOST=phinze-mrn-mbp
+      HOST=squonk
       LABEL=org.nix-community.home.nix-config-sync
       ${builtins.readFile ./nix-config-sync-darwin.sh}
       main "$@"

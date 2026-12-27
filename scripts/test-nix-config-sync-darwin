@@ -35,7 +35,7 @@ STATE_DIR="$work/state"
 LOG_DIR="$work/logs"
 PROFILE_DIR="$work/profiles"
 mkdir -p "$LOG_DIR" "$PROFILE_DIR"
-HOST=phinze-mrn-mbp
+HOST=squonk
 main_revision=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 old_revision=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 build_output="$work/system"

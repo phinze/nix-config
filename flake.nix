@@ -255,11 +255,11 @@
       # Darwin machines
       # Run with `darwin-rebuild --flake .`
       darwinConfigurations = {
-        phinze-mrn-mbp = nix-darwin.lib.darwinSystem {
+        squonk = nix-darwin.lib.darwinSystem {
           specialArgs = { inherit inputs outputs; };
           modules = [
-            ./nix-darwin/phinze-mrn-mbp/configuration.nix
-            ./nix-darwin/phinze-mrn-mbp/home-manager.nix
+            ./nix-darwin/squonk/configuration.nix
+            ./nix-darwin/squonk/home-manager.nix
           ];
         };
       };

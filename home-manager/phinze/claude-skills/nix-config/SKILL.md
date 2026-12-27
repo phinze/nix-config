@@ -15,7 +15,7 @@ Work in a rig (`rig add phinze/nix-config`) or a jj workspace, not in
 `~/src/github.com/phinze/nix-config`. The sync moves `main` under that
 checkout.
 
-- `nixos/<host>/`, `nix-darwin/phinze-mrn-mbp/`: system config per host
+- `nixos/<host>/`, `nix-darwin/squonk/`: system config per host
 - `home-manager/phinze/`: the user environment shared across hosts
 - `home-manager/phinze/claude-*`: Claude Code config, with skills in
   `claude-skills/`, global instructions in `claude-global.md`, and wiring in
@@ -45,9 +45,9 @@ downstream repo docs still say `nh os switch`, and those docs are stale.
   sync bumps the input and deploys it. A run that deploys a new `main` stops
   before the bump, so pushing to both repos takes two kicks.
 - **The Mac** builds `main` but never bumps inputs. Kick it after
-  foxtrotbase's bump lands: `ssh phinze-mrn-mbp nix-config-sync kick`. It
+  foxtrotbase's bump lands: `ssh squonk nix-config-sync kick`. It
   builds only on AC power, and it waits for Paul to click **Install**. See
-  `nix-darwin/phinze-mrn-mbp/SYNC.md`.
+  `nix-darwin/squonk/SYNC.md`.
 - **xiezhi, simurgh and homegate** have no sync. Ask Paul.
 
 ## Watching and verifying

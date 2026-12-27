@@ -1,4 +1,4 @@
-# Configuration sync on phinze-mrn-mbp
+# Configuration sync on squonk
 
 The Mac deploys committed `main`. Foxtrotbase remains the only automated input
 integrator: this job never updates flake inputs, commits, or pushes. It uses its

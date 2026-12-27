@@ -13,9 +13,9 @@
     extraSpecialArgs = {
       inherit inputs outputs;
       nodeConfig = {
-        # Host-specific packages for phinze-mrn-mbp
+        # Host-specific packages for squonk
         extraPackages = [ ];
-        # Host-specific homebrew casks for phinze-mrn-mbp
+        # Host-specific homebrew casks for squonk
         extraCasks = [ ];
         isMemexHost = true;
         isNixConfigDeployHost = true;

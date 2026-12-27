@@ -11,7 +11,7 @@ This is a personal Nix configuration repository that manages multiple machines u
 ### Flake Structure
 - `flake.nix` - Main entry point defining nixosConfigurations and darwinConfigurations
 - `nixos/` - NixOS system configurations (foxtrotbase, xiezhi, simurgh, homegate)
-- `nix-darwin/` - macOS system configurations (phinze-mrn-mbp)
+- `nix-darwin/` - macOS system configurations (squonk)
 - `home-manager/` - User environment configs shared across all machines
 - `modules/` - Reusable modules for different platform types
 - `overlays/` - Custom package overlays and modifications
@@ -42,7 +42,7 @@ Do NOT use `-L` (print-build-logs) by default. It dumps every line of compiler o
 nix eval .#nixosConfigurations.foxtrotbase.config.system.build.toplevel.drvPath
 
 # Darwin
-nix eval .#darwinConfigurations.phinze-mrn-mbp.system.drvPath
+nix eval .#darwinConfigurations.squonk.system.drvPath
 ```
 
 **Build without activating** (proves the full closure builds):
@@ -51,11 +51,11 @@ nix eval .#darwinConfigurations.phinze-mrn-mbp.system.drvPath
 nix build .#nixosConfigurations.foxtrotbase.config.system.build.toplevel --no-link
 
 # Darwin
-nix build .#darwinConfigurations.phinze-mrn-mbp.system --no-link
+nix build .#darwinConfigurations.squonk.system --no-link
 ```
 
 **Build and switch** (by hand, only when Paul asks or on a host without a sync):
-foxtrotbase and phinze-mrn-mbp get changes by pushing to `main` and running
+foxtrotbase and squonk get changes by pushing to `main` and running
 `nix-config-sync kick` (see the Workspace-Centric Config Workflow below and the
 `nix-config` skill), not by switching.
 ```bash
@@ -66,7 +66,7 @@ sudo nixos-rebuild switch --flake .
 darwin-rebuild switch --flake .
 ```
 
-Substitute the appropriate hostname for other hosts (NixOS: foxtrotbase, xiezhi, simurgh, homegate; Darwin: phinze-mrn-mbp).
+Substitute the appropriate hostname for other hosts (NixOS: foxtrotbase, xiezhi, simurgh, homegate; Darwin: squonk).
 
 ### Maintenance Commands
 
@@ -120,9 +120,9 @@ the boot default.
 
 ### How the Sync Bumps Inputs
 
-On `phinze-mrn-mbp`, a separate deploy-only LaunchAgent builds committed `main`
+On `squonk`, a separate deploy-only LaunchAgent builds committed `main`
 on AC power and offers an Install notification. It never bumps inputs or pushes.
-See `nix-darwin/phinze-mrn-mbp/SYNC.md` for the authentication flow, commands,
+See `nix-darwin/squonk/SYNC.md` for the authentication flow, commands,
 and validation. The Linux integrator described below remains unchanged.
 
 Three classes of flake input, and which one something belongs to is the whole

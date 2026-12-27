@@ -77,7 +77,7 @@ lib.mkMerge [
   (lib.mkIf isFoxtrotbase {
     xdg.configFile."rig/surfaces.toml".text = ''
       [surfaces]
-      phinze-mrn-mbp = "rig+http://phinze-mrn-mbp"
+      squonk = "rig+http://squonk"
     '';
 
     systemd.user.services.rig-serve = {
