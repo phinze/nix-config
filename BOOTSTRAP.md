@@ -27,13 +27,18 @@ log out once afterward to pick up natural scrolling and the other
 Set Caps Lock in System Settings if you want it before then. The switch
 converges it either way.
 
-Machine names are set at step 7, before Tailscale logs in at step 9, so they
+Machine names are set at step 8, before Tailscale logs in at step 10, so they
 need no attention unless you bring Tailscale up early (see "Work from another
 machine" after step 3).
 
 ## 0. Erase and install macOS
 
 Skip this if the Mac is already erased and sitting at Setup Assistant.
+
+If the installed macOS is the one you want, try System Settings → General →
+Transfer or Reset → Erase All Content and Settings first. It keeps the
+installed system, removes everything else, and needs no USB drive. The rest of
+this step is for changing versions, or for when that isn't offered.
 
 A USB installer is the predictable route, and the only one when the target is
 a new major release. On the old system, with an empty drive of 32 GB or more
@@ -92,7 +97,7 @@ actually has to download the app.
 
 If this machine is already in the tailnet, delete the old node from the
 Tailscale admin console now. The name is otherwise taken when the new machine
-joins and you get `phinze-mrn-mbp-2` permanently.
+joins and you get `squonk-2` permanently.
 
 The account's short name must be `phinze`; paths throughout the config are
 built from it. Until the switch installs the declared browsers, Safari handles
@@ -139,15 +144,15 @@ a password manager to log into GitHub at step 5.
 
 The build and switch are long, and following along from a real keyboard beats
 reading instructions off a phone. With Homebrew and the 1Password agent in
-place, Tailscale can come up now instead of at step 9. It is the same cask the
+place, Tailscale can come up now instead of at step 10. It is the same cask the
 config declares, so the switch treats it as already installed.
 
 Set the machine names first. A node keeps whatever name it registered with:
 
 ```bash
-sudo scutil --set ComputerName phinze-mrn-mbp
-sudo scutil --set LocalHostName phinze-mrn-mbp
-sudo scutil --set HostName phinze-mrn-mbp
+sudo scutil --set ComputerName squonk
+sudo scutil --set LocalHostName squonk
+sudo scutil --set HostName squonk
 brew install --cask tailscale-app
 open -a Tailscale
 ```
@@ -172,10 +177,10 @@ ssh-add -L > ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
 ```
 
 Expect a host-key mismatch from foxtrotbase's side, since a reinstall means new
-host keys. `ssh-keygen -R phinze-mrn-mbp` there clears the old entry.
+host keys. `ssh-keygen -R squonk` there clears the old entry.
 
 An ssh session cannot use the login keychain, which holds the `gh` token, the
-codesigning identities and anything else guarded by it. Steps 5 and 6, the
+codesigning identities and anything else guarded by it. Steps 5 to 7, the
 switch's sudo, and any Keychain writes still belong in a local terminal. A
 remote session can run the long `nix build` once step 6 has fetched the
 private inputs into the store.
@@ -237,20 +242,53 @@ Use the ghq path under `~/src`, not `/tmp`, which macOS sweeps.
 Confirm auth works before committing to a long build:
 
 ```bash
-nix eval .#darwinConfigurations.phinze-mrn-mbp.system.drvPath
+nix eval .#darwinConfigurations.squonk.system.drvPath
 ```
 
 A `.drv` path means the private inputs are fetching. `Failed to fetch git
 repository` means step 5 did not take.
 
-## 7. First switch
+## 7. Signing keys, before the first switch
+
+Two keys have to exist before activation runs. Do both in a local terminal,
+since the keychain is out of reach over ssh.
+
+**The Apple Development certificate.** Activation signs bankshot's apps and
+`pim-imsgd` with it, and macOS ties their permission grants to that signature.
+Without it, bankshot falls back to an ad-hoc signature whose grants lapse at
+the next rebuild, and `pim-imsgd` isn't installed. The `.p12` is an attachment
+on the 1Password item "Music CLI Apple Development Certificate". A fresh Mac
+also lacks the Apple intermediate that makes it valid:
+
+```bash
+curl -fsSLO https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer
+security import AppleWWDRCAG3.cer -k ~/Library/Keychains/login.keychain-db
+security import <file>.p12 -k ~/Library/Keychains/login.keychain-db -T /usr/bin/codesign
+security find-identity -v -p codesigning
+```
+
+The last command should list one valid "Apple Development" identity. The
+`.p12` import asks for its password in a dialog.
+
+**The host's commit-signing key.** jj fails on every command until this file
+exists:
+
+```bash
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/signing_squonk
+```
+
+It's a new key, so add the public half to GitHub as a signing key, and to
+`phinze.git.signing.keys` in `home-manager/phinze/home.nix`. Keep the old entry
+under another name, or commits it signed stop verifying locally.
+
+## 8. First switch
 
 There is no `darwin-rebuild` yet, and `nh` arrives with home-manager. Build the
 system closure as yourself, using the nix-darwin pinned in `flake.lock`, then
 activate exactly that closure:
 
 ```bash
-nix build .#darwinConfigurations.phinze-mrn-mbp.system
+nix build .#darwinConfigurations.squonk.system
 sudo /nix/var/nix/profiles/default/bin/nix-env -p /nix/var/nix/profiles/system --set "$(readlink -f result)"
 sudo ./result/sw/bin/darwin-rebuild activate
 ```
@@ -280,7 +318,7 @@ becomes `~/.ssh/config.nix-backup`.
 
 Every rebuild after this one is `nh darwin switch .`.
 
-## 8. Make fish the login shell
+## 9. Make fish the login shell
 
 nix-darwin's `users.users.<name>.shell` does not actually change the shell
 (LnL7/nix-darwin#779), so do it once by hand:
@@ -290,13 +328,23 @@ echo /etc/profiles/per-user/phinze/bin/fish | sudo tee -a /etc/shells
 chsh -s /etc/profiles/per-user/phinze/bin/fish
 ```
 
-## 9. Sign in and grant permissions
+## 10. Sign in and grant permissions
 
-None of this is declarable:
+None of this is declarable. macOS takes pre-granted privacy permissions only
+from a device management service. Restore app preferences first (see below),
+then run `mac-permissions`: it launches the apps, opens each settings pane in
+turn and lists what to switch on.
 
 - **Tailscale**: open the app and log in, unless you already did so early.
 - **Karabiner-Elements**: Input Monitoring and Accessibility, then approve its
   system extension in Login Items.
+- **MeetingBar**: use macOS Calendar as the data source (`finicky.ts` relies on
+  it) and pick the calendars again, since their ids change on a new install.
+- **Web apps**: once Tailscale is up, open each page in Safari and choose File >
+  Add to Dock. Nix can't make these. Keep the names exact, because the Rex
+  actions in `rex.nix` open them by name:
+  - `rig`: https://rig.swallow-galaxy.ts.net/
+  - `Plannotator`: https://foxtrotbase.swallow-galaxy.ts.net:7298/
 - **Raycast, Rectangle, CleanShot, iStat Menus**: Accessibility and Screen
   Recording, plus their licences.
 - **belowdeck**: the Stream Deck settings in `configuration.nix` are declarative,
@@ -330,7 +378,7 @@ None of this is declarable:
   login Keychain under `veans`, so a wipe takes it with it.
 - **terminal-notifier**: allow its notifications (Banners or Alerts), or the
   nix-config-sync Install offers never appear. See
-  `nix-darwin/phinze-mrn-mbp/SYNC.md`.
+  `nix-darwin/squonk/SYNC.md`.
 - **Xcode**: `mas` installs it, but the developer directory stays on the
   Command Line Tools from step 2. SwiftUI macro builds (dj's GUI, for one)
   then fail with `plugin for module 'SwiftUIMacros' not found`. Switch once:

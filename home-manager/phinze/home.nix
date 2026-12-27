@@ -60,6 +60,8 @@ in
     ./modules/plannotator.nix
     # The Mac's iMessage reader: a launchd broker holding Full Disk Access
     ./modules/pim-imsgd.nix
+    # Post-reinstall walk through the macOS permission panes
+    ./modules/mac-permissions.nix
     # Hourly memex commit+push (gated by nodeConfig.isMemexHost)
     ./modules/memex-autocommit.nix
     # Hourly main reconciliation + input bumps (gated by nodeConfig.isNixConfigSyncHost)
