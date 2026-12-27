@@ -58,6 +58,10 @@
 
     understudy.url = "github:phinze/understudy";
 
+    # Walks through the macOS permission switches after a reinstall. Keeps its
+    # own nixpkgs, because it needs a Swift toolchain that builds SwiftUI.
+    hallpass.url = "git+https://tangled.org/phinze.com/hallpass";
+
     belowdeck.url = "github:phinze/belowdeck";
     belowdeck.inputs.nixpkgs.follows = "nixpkgs-unstable";
     belowdeck.inputs.flake-utils.follows = "flake-utils";

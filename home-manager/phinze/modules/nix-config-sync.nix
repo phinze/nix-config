@@ -26,6 +26,7 @@ let
     "bankshot"
     "double-agent"
     "understudy"
+    "hallpass"
     "belowdeck"
     "nixvim-config"
     "pim-stuff"

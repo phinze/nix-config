@@ -166,9 +166,17 @@ export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agen
 ssh -A phinze@foxtrotbase
 ```
 
+Keep that session open. Until bankshot is back, it is the only thing on
+foxtrotbase that can sign, so anything there that wants to reach this Mac
+depends on it. Rex panes point at bankshot's agent, which is down for now; in
+one of those, `export SSH_AUTH_SOCK=~/.ssh/agent.sock` first. 1Password asks
+here to approve each use.
+
 For the reverse direction, so an agent on foxtrotbase can reach the Mac, turn
-on System Settings → General → Sharing → Remote Login. Nothing in the config
-declares it. Home-manager writes `authorized_keys` at the switch, but until
+on System Settings → General → Sharing → Remote Login. In its info panel, also
+turn on **Allow full disk access for remote users**, or restoring into some
+app folders over ssh is refused. Keep the Mac plugged in and awake. Nothing in
+the config declares any of this. Home-manager writes `authorized_keys` at the switch, but until
 then seed it from the agent:
 
 ```bash
@@ -332,8 +340,18 @@ chsh -s /etc/profiles/per-user/phinze/bin/fish
 
 None of this is declarable. macOS takes pre-granted privacy permissions only
 from a device management service. Restore app preferences first (see below),
-then run `mac-permissions`: it launches the apps, opens each settings pane in
-turn and lists what to switch on.
+then open Hallpass from `~/Applications` and follow it. It asks for Full Disk
+Access first, to see which switches are on; turn that off again at the end. If
+it won't run, `mac-permissions` covers the same ground from a terminal.
+
+Take it in stages. Apps from Homebrew stay quiet until first opened, and only
+then add themselves to Login Items, so let Hallpass open them one at a time and
+finish each before the next. Do the first group, then stop if you like: the
+rest can wait until you need them. Log out and back in after a group, not
+halfway through one. What the config itself starts (belowdeck, bankshot,
+Understudy, Colima, the sync) comes up at the first switch regardless, and
+macOS announces each as a background item. Turn on Do Not Disturb before the
+switch to keep those banners out of the way.
 
 - **Tailscale**: open the app and log in, unless you already did so early.
 - **Karabiner-Elements**: Input Monitoring and Accessibility, then approve its
