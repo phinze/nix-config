@@ -57,7 +57,7 @@ let
         "CleanShot X"
         "1Password"
         "Granola"
-        "Rex, and its server"
+        "Rex Server"
       ];
     }
     {
@@ -66,7 +66,7 @@ let
       items = [
         "CleanShot X"
         "Granola"
-        "Rex, and its server"
+        "Rex Server"
         "Google Chrome"
         "zoom.us"
       ];

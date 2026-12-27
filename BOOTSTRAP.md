@@ -353,7 +353,9 @@ Understudy, Colima, the sync) comes up at the first switch regardless, and
 macOS announces each as a background item. Turn on Do Not Disturb before the
 switch to keep those banners out of the way.
 
-- **Tailscale**: open the app and log in, unless you already did so early.
+- **Tailscale**: open the app and log in, unless you already did so early. Then
+  Settings > CLI integration > Add Now, which puts `tailscale` in
+  `/usr/local/bin`. `rig serve` can't start without it.
 - **Karabiner-Elements**: Input Monitoring and Accessibility, then approve its
   system extension in Login Items.
 - **MeetingBar**: use macOS Calendar as the data source (`finicky.ts` relies on

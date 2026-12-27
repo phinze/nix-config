@@ -56,18 +56,17 @@
         title = "Rex";
         group = "Do these first";
         app = "com.superlogical.rex";
+        note = "The switches are for Rex Server, not Rex.";
         needs = [
-          "accessibility"
-          "screenRecording"
           {
             permission = "accessibility";
             client = "com.superlogical.rex.server";
-            label = "Rex's server";
+            label = "Rex Server";
           }
           {
             permission = "screenRecording";
             client = "com.superlogical.rex.server";
-            label = "Rex's server";
+            label = "Rex Server";
           }
         ];
       }
