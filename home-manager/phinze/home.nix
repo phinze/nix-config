@@ -105,7 +105,7 @@ in
         # squonk's own key, so git and jj there sign without 1Password. Like
         # foxtrotbase's, it is a GitHub signing key only.
         name = "squonk";
-        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDNHQOY/SX4mtsmtYWQMz4RS6E7Wfq2NbyVT0ZrfBb3O";
+        publicKey = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBDJEF2B6lXFjxuUp0M0ZCR+ihW0K9hme44aWlNf656N2khBKPjiAwbyg4iBLhmjav73ErDSep/taXCMhyasYUgmvuV0UlGEa1yOqRLA5ZPx4BLmZbIvqg34iURvtcGS5g==";
       }
       {
         # The same, from before a reinstall. The private half is gone; it stays
@@ -116,7 +116,7 @@ in
     ];
     # Hosts we develop on sign with a key of their own, so git and jj behave
     # the same on each and nothing waits on an agent or a 1Password prompt.
-    # Made by hand on the host (ssh-keygen -t ed25519 -N ""), never in the
+    # Made by hand on the host (ssh-keygen -t ecdsa -b 384 -N ""), never in the
     # store, at ~/.ssh/signing_<hostname>. jj fails on every command until the
     # file exists, so make the key before the host takes this config.
     localKeyFile = lib.mkIf (lib.elem osConfig.networking.hostName [

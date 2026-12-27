@@ -282,7 +282,7 @@ The last command should list one valid "Apple Development" identity. The
 exists:
 
 ```bash
-ssh-keygen -t ed25519 -N "" -f ~/.ssh/signing_squonk
+ssh-keygen -t ecdsa -b 384 -N "" -f ~/.ssh/signing_squonk
 ```
 
 It's a new key, so add the public half to GitHub as a signing key, and to
