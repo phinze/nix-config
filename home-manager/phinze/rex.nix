@@ -3,14 +3,14 @@
 # This writes ~/.config/rex/init.lua, which is Rex's whole account-level
 # config: it binds keys with rex.bind, takes them away with rex.unbind, and
 # adds command-palette entries with rex.action.
-# On macOS Rex is installed from its own DMG rather than nixpkgs, so there is
-# no package here, only the config file, the way ghostty.nix handles the
-# Homebrew cask. On Linux it's a server only, installed system-wide by
-# modules/nixos/rex.nix; a host gets the agent wiring below when that module
-# runs its login server. The Mac's bindings work in foxtrotbase panes too
-# (cmd+shift+r, seen 2026-11-04), and a Lua function bound on foxtrotbase also
-# fires from the Mac (cmd+v, PERS-63), so foxtrotbase gets a small init.lua of
-# its own for what only it can do.
+# On macOS Rex is a Homebrew cask (nix-darwin/common.nix), so there is no
+# package here, only the config file, the way ghostty.nix does it. On Linux
+# it's a server only, installed system-wide by modules/nixos/rex.nix; a host
+# gets the agent wiring below when that module runs its login server. The
+# Mac's bindings work in foxtrotbase panes too (cmd+shift+r, seen
+# 2026-11-04), and a Lua function bound on foxtrotbase also fires from the
+# Mac (cmd+v, PERS-63), so foxtrotbase gets a small init.lua of its own for
+# what only it can do.
 {
   lib,
   pkgs,

@@ -229,6 +229,7 @@ in
     "mirendev/tap/miren" # Miren deploy CLI, via the tap declared above
     "raycast"
     "rectangle"
+    "rex-app" # Updates itself, on the channel picked in its settings
     "rocket"
     "slack"
     "steam"
