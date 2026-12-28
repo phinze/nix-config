@@ -285,6 +285,7 @@ in
       # regular unstable pin is stale by the time it lands (2026-09: a
       # two-month-old build 403'd on every video).
       small.yt-dlp
+      tangled-cli # Tangled's `tangled`; also git's credential helper for pushing there
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
       # Docker CLI tools for macOS with Colima
@@ -352,6 +353,7 @@ in
       security.sensitive_files = [
         "~/.local/share/pim/**"
         "~/.config/veans/credentials.yml"
+        "~/.local/state/tangled/secrets.json"
         "~/.config/vikunja/initial-password"
         "~/.config/miren/clientconfig.yaml*"
         "~/.config/multipass/**"
@@ -869,7 +871,15 @@ in
         file-style = "bold yellow";
         file-decoration-style = "yellow ul ol";
       };
-      credential.helper = "!gh auth git-credential";
+      credential = {
+        helper = "!gh auth git-credential";
+        # Pushes to tangled.org redirect to its hosted knot, which is where git
+        # asks for credentials. The empty entry drops gh's helper for this host.
+        "https://knot1.tangled.sh".helper = [
+          ""
+          "!tangled git credential"
+        ];
+      };
       github.user = "phinze";
       push.default = "current";
       init.defaultBranch = "main";
