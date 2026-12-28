@@ -360,6 +360,9 @@ switch to keep those banners out of the way.
   system extension in Login Items.
 - **MeetingBar**: use macOS Calendar as the data source (`finicky.ts` relies on
   it) and pick the calendars again, since their ids change on a new install.
+  Before that, add the Google accounts in System Settings > Internet Accounts.
+  Calendars shared through Google delegation don't show up until you tick them
+  under Delegation for that account, in Calendar > Settings > Accounts.
 - **Web apps**: once Tailscale is up, open each page in Safari and choose File >
   Add to Dock. Nix can't make these. Keep the names exact, because the Rex
   actions in `rex.nix` open them by name:

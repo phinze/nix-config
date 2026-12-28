@@ -145,6 +145,23 @@
         ];
       }
       {
+        title = "Calendar";
+        group = "Finishing touches";
+        app = "com.apple.iCal";
+        note = "MeetingBar reads its calendars from here.";
+        needs = [
+          {
+            permission = "manual";
+            label = "Add your Google accounts, with Calendars on";
+            url = "x-apple.systempreferences:com.apple.Internet-Accounts-Settings.extension";
+          }
+          {
+            permission = "manual";
+            label = "In Calendar > Settings > Accounts > Delegation, tick shared calendars";
+          }
+        ];
+      }
+      {
         title = "MeetingBar";
         group = "Finishing touches";
         app = "leits.MeetingBar";
