@@ -929,6 +929,17 @@ in
     clean.enable = true;
     clean.extraArgs = "--keep=3";
   };
+  launchd.agents.nh-clean = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    config = {
+      # Leave gcroots alone, as on NixOS: one of them is the build that
+      # nix-config-sync-darwin holds until it is installed.
+      ProgramArguments = lib.mkAfter [ "--nogcroots" ];
+      # launchd's default PATH has no nix, and nh exits 1 without it.
+      EnvironmentVariables.PATH = "/nix/var/nix/profiles/default/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/nh-clean.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/nh-clean.log";
+    };
+  };
 
   # Finicky configuration for URL routing (macOS only)
   home.file.".finicky.ts" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
