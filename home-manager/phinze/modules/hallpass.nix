@@ -49,8 +49,13 @@
         title = "1Password";
         group = "Do these first";
         app = "com.1password.1password";
-        note = "Say no if it asks for screen recording.";
-        needs = [ "accessibility" ];
+        note = "Its own setup asks for what it needs. Say no to screen recording.";
+        needs = [
+          {
+            permission = "manual";
+            label = "Turn on CLI integration, in its Developer settings";
+          }
+        ];
       }
       {
         title = "Rex";
@@ -98,7 +103,6 @@
         group = "Before you need them";
         app = "com.granola.app";
         needs = [
-          "accessibility"
           "screenRecording"
           "microphone"
         ];

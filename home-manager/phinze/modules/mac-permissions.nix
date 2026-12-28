@@ -55,8 +55,6 @@ let
         "Rocket"
         "Handy"
         "CleanShot X"
-        "1Password"
-        "Granola"
         "Rex Server"
       ];
     }
