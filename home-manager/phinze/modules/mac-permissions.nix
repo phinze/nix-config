@@ -18,7 +18,7 @@ let
   launch = [
     "Karabiner-Elements"
     "Rectangle"
-    "Raycast"
+    "Tinycast"
     "Rocket"
     "Handy"
     "CleanShot X"
@@ -51,7 +51,7 @@ let
       items = [
         "Karabiner-Elements"
         "Rectangle"
-        "Raycast"
+        "Tinycast"
         "Rocket"
         "Handy"
         "CleanShot X"

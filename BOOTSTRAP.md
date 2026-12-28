@@ -368,7 +368,7 @@ switch to keep those banners out of the way.
   actions in `rex.nix` open them by name:
   - `rig`: https://rig.swallow-galaxy.ts.net/
   - `Plannotator`: https://foxtrotbase.swallow-galaxy.ts.net:7298/
-- **Raycast, Rectangle, CleanShot, iStat Menus**: Accessibility and Screen
+- **Tinycast, Rectangle, CleanShot, iStat Menus**: Accessibility and Screen
   Recording, plus their licences.
 - **belowdeck**: the Stream Deck settings in `configuration.nix` are declarative,
   but the two secrets they rely on live in the login Keychain and a wipe takes
@@ -416,8 +416,8 @@ switch to keep those banners out of the way.
 
 If you are restoring from a backup, ask two questions per app, in order.
 
-First, does it sync its own settings from the cloud? Raycast does, and pushing
-a stale local copy at a cloud-synced app only picks a fight with the sync.
+First, does it sync its own settings from the cloud? If so, pushing a stale
+local copy at it only picks a fight with the sync.
 Sign in and let it restore itself.
 
 If it does not, get its preferences in place *before* you launch it the first

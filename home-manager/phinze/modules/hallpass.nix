@@ -76,9 +76,9 @@
         ];
       }
       {
-        title = "Raycast";
+        title = "Tinycast";
         group = "Do these first";
-        app = "com.raycast.macos";
+        app = "com.abueammar.tinycast";
         needs = [ "accessibility" ];
       }
       {

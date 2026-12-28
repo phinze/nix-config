@@ -35,7 +35,7 @@
       xkb-options = [ "ctrl:nocaps" ];
     };
     "org/gnome/shell/keybindings" = {
-      # Keep the same launcher muscle memory as Raycast on the other machines.
+      # Keep the same launcher muscle memory as Tinycast on the other machines.
       toggle-overview = [ "<Control>space" ];
     };
   };
