@@ -212,6 +212,7 @@ in
     "1password-cli"
     "bambu-studio"
     "claude"
+    "claude-duet"
     "cleanshot"
     "discord"
     "elgato-control-center"
