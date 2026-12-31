@@ -73,6 +73,12 @@
     pim-stuff.inputs.nixpkgs.follows = "nixpkgs-unstable";
     pim-stuff.inputs.flake-utils.follows = "flake-utils";
 
+    # The `article` command and its skill (web page or PDF to the e-reader
+    # shelf). Source only: the wrapper in claude-code.nix builds it on first
+    # use, so its Chromium and OCR models never join a host's closure.
+    media-stuff.url = "git+https://github.com/phinze/media-stuff.git";
+    media-stuff.flake = false;
+
     # Keys, hostnames and coordinates kept out of this public repo.
     nix-private.url = "git+https://github.com/phinze/nix-private.git";
 

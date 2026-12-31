@@ -472,6 +472,22 @@
         "url": "https://github.com/mirendev/iso.git"
       }
     },
+    "media-stuff": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798749307,
+        "narHash": "sha256-s5+bvt9IIP5n7HwlqVBWilomOb0wyx3avjx+PB4TNkY=",
+        "ref": "refs/heads/main",
+        "rev": "d97e06a24b4a02188d43231e537a816944b73077",
+        "revCount": 57,
+        "type": "git",
+        "url": "https://github.com/phinze/media-stuff.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/phinze/media-stuff.git"
+      }
+    },
     "miren-cli": {
       "flake": false,
       "locked": {
@@ -980,6 +996,7 @@
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
         "iso": "iso",
+        "media-stuff": "media-stuff",
         "miren-cli": "miren-cli",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",

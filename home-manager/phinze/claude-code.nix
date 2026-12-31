@@ -181,6 +181,11 @@ in
     pkgs.yq-go # YAML/TOML/JSON processor
     pkgs.python3 # stdlib-only interpreter for data processing (no pip)
     pkgs.poppler-utils # pdftoppm/pdftotext so Read tool can open PDFs
+    # article: web page or PDF to the e-reader shelf. Built on first use,
+    # because it wants Chromium and OCR models and runs a few times a month.
+    (pkgs.writeShellScriptBin "article" ''
+      exec nix run "path:${inputs.media-stuff}#article" -- "$@"
+    '')
   ]
   # snap: capture a macOS window to /tmp by app+title. Lives in PATH (not
   # a fish function) so subagents shelling out via bash can call it too.
@@ -478,6 +483,11 @@ in
   # as the binary, so the skill always documents the CLI that's actually
   # installed.
   home.file.".claude/skills/pim/SKILL.md".source = "${inputs.pim-stuff}/skills/pim/SKILL.md";
+
+  # article skill: put a web page, PDF or scan on the e-readers. Ships from the
+  # media-stuff input, the same rev the `article` wrapper above runs.
+  home.file.".claude/skills/article/SKILL.md".source =
+    "${inputs.media-stuff}/skills/article/SKILL.md";
 
   # session-history skill: search/summarize Claude Code session JSONL files
   home.file.".claude/skills/session-history/SKILL.md".source =
