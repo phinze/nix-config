@@ -344,7 +344,7 @@ in
         -- Plannotator's own window reads rather than a published API, so if
         -- the lookup fails the app still comes up, just where it was left.
         local INBOX = "https://foxtrotbase.swallow-galaxy.ts.net:7298/"
-        local function inbox_url(session_id)
+        local function inbox_hash(session_id)
           local view = rex.call("session.view", { session_id = session_id })
           local rig = view and view.label and view.label:match("^%s*(.-)%s*$")
           if not rig or rig == "" then return nil end
@@ -363,7 +363,7 @@ in
               end
             end
           end
-          return thread and INBOX .. "#thread=" .. thread or INBOX
+          return thread and "#thread=" .. thread or ""
         end
 
         rex.action({
@@ -373,10 +373,66 @@ in
           keywords = "plannotator inbox questions asks decisions web app show rig",
           run = function(ctx)
             local cmd = { "/usr/bin/open", "-a", "Plannotator" }
-            cmd[#cmd + 1] = inbox_url(ctx.session_id)
+            local hash = inbox_hash(ctx.session_id)
+            if hash then cmd[#cmd + 1] = INBOX .. hash end
             local r, err = rex.exec(cmd, { timeout = 10 })
             if r == nil then error("open failed: " .. tostring(err), 0) end
             if not r.ok then error("couldn't open the Plannotator app: " .. r.stderr, 0) end
+          end,
+        })
+
+        -- The same Inbox in a split beside the pane the key landed in, drawn by
+        -- tg. Pressing the key again closes it, wherever it is in the session.
+        -- A split belongs to its session, so each rig keeps its own and nothing
+        -- has to follow focus.
+        --
+        -- rex.call goes to the server that owns the session, so tg runs there
+        -- and reads the Inbox on that host's localhost. That host has to be
+        -- foxtrotbase, the only one with either. --scale because tg's own guess
+        -- is wrong in a pane that starts off screen, and --prefer because this
+        -- is for reading: by default tg blurs whatever is moving.
+        rex.action({
+          name = "inbox_pane",
+          title = "Toggle Plannotator Inbox Pane",
+          category = "Rig",
+          keywords = "plannotator inbox questions asks split pane tg show hide rig",
+          run = function(ctx)
+            local view, verr = rex.call("session.view", { session_id = ctx.session_id })
+            if verr ~= nil then error(verr, 0) end
+            local open = false
+            for _, w in ipairs(view.windows or {}) do
+              for _, layer in ipairs(w.layers or {}) do
+                for _, b in ipairs(layer.blocks or {}) do
+                  if b.label == "inbox" then
+                    open = true
+                    local _, cerr = rex.call("block.close",
+                      { session_id = ctx.session_id, block_id = b.block_id })
+                    if cerr ~= nil then error(cerr, 0) end
+                  end
+                end
+              end
+            end
+            if open then return end
+
+            local url = "http://localhost:7298/" .. (inbox_hash(ctx.session_id) or ""):gsub("[^%w#=_-]", "")
+            local _, err = rex.call("session.new_split", {
+              session_id = ctx.session_id,
+              anchor_id = ctx.block_id,
+              direction = "horizontal",
+              side = "after",
+              focus = true,
+              layout = rex.layout.block({
+                flavor = "com.superlogical.terminal.shell",
+                label = "inbox",
+                options = {
+                  command = { "/bin/sh", "-lc", "command -v tg >/dev/null || "
+                    .. "{ echo 'The Inbox pane needs tg, which only foxtrotbase has.'; sleep 4; exit 1; }; "
+                    .. "exec tg web --scale=2 --prefer=sharpness '" .. url .. "'" },
+                  exit = { on_completion = true },
+                },
+              }),
+            })
+            if err ~= nil then error(err, 0) end
           end,
         })
 
@@ -384,6 +440,7 @@ in
         rex.bind("cmd+shift+r", "rig_hop")
         rex.bind("prefix/r", "rig_hop")
         rex.bind("prefix/w", "inbox")
+        rex.bind("prefix/shift+w", "inbox_pane")
         rex.bind("prefix/t", "session.switch")
         rex.bind("prefix/s", "pane.split.down")
         rex.bind("prefix/v", "pane.split.right")
