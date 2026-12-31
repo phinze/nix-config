@@ -24,6 +24,7 @@ pkgs: rec {
   whoson = pkgs.callPackage ./whoson.nix { };
   rex-terminfo = pkgs.callPackage ./rex-terminfo { };
   plannotator = pkgs.callPackage ./plannotator.nix { };
+  tgk = pkgs.callPackage ./tgk.nix { };
   # Needs Rust 1.99, newer than our stable pin has.
   tangled-cli = pkgs.callPackage ./tangled-cli.nix { inherit (pkgs.unstable) rustPlatform; };
 }

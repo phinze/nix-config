@@ -187,7 +187,11 @@ in
   # Mac only: it needs screencapture, and elsewhere its skill was a dead end.
   ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin (
     pkgs.writeShellScriptBin "snap" (builtins.readFile ./scripts/snap.sh)
-  );
+  )
+  # `tg web`, which the mac-preview rule uses to show a page in a Rex tab.
+  ++ lib.optional (
+    pkgs.stdenv.hostPlatform.isLinux && (osConfig.networking.hostName or "") == "foxtrotbase"
+  ) pkgs.tgk;
 
   # settings.json and keybindings.json are generated under ~/.claude/nix/ and
   # installed into ~/.claude/ as real files, never as symlinks. Claude Code's
